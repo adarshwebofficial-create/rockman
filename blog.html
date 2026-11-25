@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rockman Advanced Composites - Blog</title>
+  <link rel="icon" type="image/x-icon" href="img/logo1.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/globe.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .blog_banner {
+      height: 300px !important;
+    }
+
+    .blog-cards-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      /* max-width: 1200px; */
+      margin: 0 auto;
+      padding: 90px 0 30px;
+    }
+
+    @media (max-width: 1024px) {
+      .blog-cards-wrap {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .blog-cards-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #f0f0f0;
+    }
+
+    .blog-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .blog-card h2 {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin: 0 0 10px;
+      font-weight: 600;
+      color: #1a1a1a;
+
+      /* clamp title to 2 lines so card headers line up */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .blog-card .excerpt {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 14px;
+
+      /* clamp excerpt to exactly 4 lines, cut off cleanly */
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      /* min-height: calc(1.5em * 4); keeps all cards same height even if text is short */
+    }
+
+    .blog-card .read-more {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0A2463;
+      text-decoration: none;
+      margin-top: auto;
+    }
+
+    .blog-card .read-more:hover {
+      text-decoration: underline;
+    }
+
+    .blog-loading,
+    .blog-error {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #888;
+      padding: 40px 0;
+    }
+
+    /* Pagination */
+    .blog-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 0 90px;
+    }
+
+    .blog-pagination button {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #1a1a1a;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .blog-pagination button:hover:not(:disabled):not(.active) {
+      background: #f0f4ff;
+      border-color: #0A2463;
+    }
+
+    .blog-pagination button.active {
+      background: #0A2463;
+      border-color: #0A2463;
+      color: #fff;
+      cursor: default;
+    }
+
+    .blog-pagination button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .blog-pagination .dots {
+      padding: 0 4px;
+      color: #888;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <div id="header-placeholder"></div>
+
+  <!-- CSR HERO SECTION -->
+  <!-- <section class="career-hero">
+    <img src="img/blog_bg.jpg" alt="Blog Banner" class="blog_banner">
+
+    <div class="career-overlay">
+      <div class="career-content">
+        <h1>Blog</h1>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Blog Content -->
+    <section class="who-we-are">
+        <div class="hero_container">
+            <h1 class="privacyhead fadeInUp">Blog</h1>
+
+      <div id="blog-posts" class="blog-cards-wrap"></div>
+      <div id="blog-pagination" class="blog-pagination"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div id="footer-placeholder"></div>
+
+<script>
+  const container = document.getElementById('blog-posts');
+  const paginationEl = document.getElementById('blog-pagination');
+
+  const POSTS_PER_PAGE = 10;
+
+  let currentPage = 1;
+  let totalPages = 1;
+
+  container.innerHTML =
+    '<div class="blog-loading">Loading latest posts...</div>';
+
+  function cleanExcerpt(rawHtml) {
+    let text = rawHtml || '';
+
+    // Remove WordPress/page-builder shortcodes
+    text = text.replace(/\[\/?[a-zA-Z0-9_]+[^\]]*\]/g, '');
+
+    // Strip HTML
+    text = text.replace(/<[^>]*>/g, '');
+
+    // Decode common entities
+    const entities = {
+      '&nbsp;': ' ',
+      '&amp;': '&',
+      '&#8230;': '…',
+      '&#8217;': '’',
+      '&#8220;': '“',
+      '&#8221;': '”'
+    };
+
+    text = text.replace(
+      /&nbsp;|&amp;|&#8230;|&#8217;|&#8220;|&#8221;/g,
+      m => entities[m]
+    );
+
+    text = text.replace(/\s+/g, ' ').trim();
+
+    if (text.length > 220) {
+      text = text.slice(0, 220).trim() + '…';
+    }
+
+    return text || 'Read the full article for more details.';
+  }
+
+  function decodeHTML(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html || '';
+    return div.textContent || div.innerText || '';
+  }
+
+  async function fetchPosts(page = 1) {
+    const url =
+      `https://rockmanac.com/wp-json/wp/v2/posts?per_page=8&page=2&_embed&orderby=date&order=desc` +
+      `?per_page=${POSTS_PER_PAGE}` +
+      `&_embed` +
+      `&orderby=date` +
+      `&order=desc` +
+      `&page=${page}`;
+
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json'
+      },
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        `WordPress API returned ${response.status} ${response.statusText}`
+      );
+    }
+
+    totalPages =
+      parseInt(response.headers.get('X-WP-TotalPages'), 10) || 1;
+
+    return await response.json();
+  }
+
+  function renderPosts(posts) {
+    container.innerHTML = '';
+
+    if (!posts.length) {
+      container.innerHTML =
+        '<div class="blog-error">No posts found.</div>';
+      return;
+    }
+
+    posts.forEach(post => {
+      const media =
+        post._embedded?.['wp:featuredmedia']?.[0];
+
+      const imageUrl =
+        media?.source_url ||
+        'https://via.placeholder.com/400x225?text=No+Image';
+
+      const imageAlt =
+        media?.alt_text ||
+        decodeHTML(post.title?.rendered) ||
+        'Blog post';
+
+      const title =
+        decodeHTML(post.title?.rendered);
+
+      const excerpt =
+        cleanExcerpt(post.excerpt?.rendered);
+
+      const card = document.createElement('article');
+      card.className = 'blog-card';
+
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = imageAlt;
+      img.loading = 'lazy';
+
+      const body = document.createElement('div');
+      body.className = 'blog-card-body';
+
+      const heading = document.createElement('h2');
+      heading.textContent = title;
+
+      const excerptEl = document.createElement('div');
+      excerptEl.className = 'excerpt';
+      excerptEl.textContent = excerpt;
+
+      const link = document.createElement('a');
+      link.className = 'read-more';
+      link.href = post.link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Read more →';
+
+      body.appendChild(heading);
+      body.appendChild(excerptEl);
+      body.appendChild(link);
+
+      card.appendChild(img);
+      card.appendChild(body);
+
+      container.appendChild(card);
+    });
+
+    renderPagination();
+  }
+
+  function makeButton(label, page, options = {}) {
+    const {
+      disabled = false,
+      active = false
+    } = options;
+
+    const btn = document.createElement('button');
+
+    btn.textContent = label;
+
+    if (active) {
+      btn.classList.add('active');
+    }
+
+    btn.disabled = disabled;
+
+    if (!disabled && !active) {
+      btn.addEventListener('click', () => {
+        loadPage(page);
+      });
+    }
+
+    return btn;
+  }
+
+  function renderPagination() {
+    paginationEl.innerHTML = '';
+
+    if (totalPages <= 1) {
+      return;
+    }
+
+    paginationEl.appendChild(
+      makeButton('‹ Prev', currentPage - 1, {
+        disabled: currentPage === 1
+      })
+    );
+
+    const pages = [];
+
+    const addPage = page => {
+      if (
+        page >= 1 &&
+        page <= totalPages &&
+        !pages.includes(page)
+      ) {
+        pages.push(page);
+      }
+    };
+
+    addPage(1);
+
+    for (
+      let page = currentPage - 1;
+      page <= currentPage + 1;
+      page++
+    ) {
+      addPage(page);
+    }
+
+    addPage(totalPages);
+
+    let lastPage = 0;
+
+    pages
+      .sort((a, b) => a - b)
+      .forEach(page => {
+
+        if (page - lastPage > 1) {
+          const dots = document.createElement('span');
+          dots.className = 'dots';
+          dots.textContent = '…';
+          paginationEl.appendChild(dots);
+        }
+
+        paginationEl.appendChild(
+          makeButton(String(page), page, {
+            active: page === currentPage
+          })
+        );
+
+        lastPage = page;
+      });
+
+    paginationEl.appendChild(
+      makeButton('Next ›', currentPage + 1, {
+        disabled: currentPage === totalPages
+      })
+    );
+  }
+
+  async function loadPage(page) {
+    try {
+      container.innerHTML =
+        '<div class="blog-loading">Loading posts...</div>';
+
+      const posts = await fetchPosts(page);
+
+      currentPage = page;
+
+      renderPosts(posts);
+
+      container.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+    } catch (error) {
+      console.error('Blog fetch error:', error);
+
+      container.innerHTML =
+        '<div class="blog-error">' +
+        'Unable to load blog posts right now.' +
+        '</div>';
+    }
+  }
+
+  // Initial load
+  loadPage(1);
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script src="js/includes.js"></script>
+</body>
+
+</html>

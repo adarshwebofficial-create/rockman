@@ -3,36 +3,52 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <meta name="description" content="Rockman Advanced Composites — trusted partner for high-performance automotive and aerospace carbon fibre composite products. Founded 2007."/>
 
     <title>Rockman Advanced Composites</title>
 
     <link rel="icon" type="image/x-icon" href="img/logo1.png">
 
-    <!-- Google Font -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    />
+    <!-- Preconnect to most important origins (max 4 recommended) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Your CSS -->
+    <!-- Critical CSS -->
     <link rel="stylesheet" href="css/globe.css">
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Swiper -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
-    <!-- FONT AWESOME - REQUIRED FOR fa-solid -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- Non-critical Fonts & Icons — deferred via media=print -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        media="print" onload="this.media='all'"/>
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"/>
+    </noscript>
 
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        media="print" onload="this.media='all'"/>
+    <noscript>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    </noscript>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        media="print" onload="this.media='all'"/>
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+    </noscript>
+
+    <!-- font-display: swap override for Bootstrap Icons -->
     <style>
-
-
+        @font-face {
+            font-family: "bootstrap-icons";
+            src: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6") format("woff2");
+            font-display: swap;
+        }
     </style>
 </head>
 
@@ -48,7 +64,7 @@
             <!-- Slide 1 -->
             <div class="swiper-slide">
                 <div class="hero-bg">
-                    <img src="img/home-banner3.png" alt="">
+                    <img src="img/home-banner3.png" alt="Rockman Advanced Composites Hero Banner" fetchpriority="high" loading="eager" decoding="sync">
                 </div>
                 <div class="hero-overlay"></div>
                 <div class="home_hero_container">
@@ -75,7 +91,7 @@
             <!-- Slide 2 -->
             <div class="swiper-slide">
                 <div class="hero-bg">
-                    <img src="img/home-banner2.png" alt="">
+                    <img src="img/home-banner2.png" alt="Rockman Banner 2" loading="lazy" decoding="async">
                 </div>
                 <div class="hero-overlay"></div>
                 <div class="home_hero_container">
@@ -102,7 +118,7 @@
             <!-- Slide 3 -->
             <div class="swiper-slide">
                 <div class="hero-bg">
-                    <img src="img/home-banner1.png" alt="">
+                    <img src="img/home-banner1.png" alt="Rockman Banner 3" loading="lazy" decoding="async">
                 </div>
                 <div class="hero-overlay"></div>
                 <div class="home_hero_container">
@@ -149,7 +165,7 @@
       <h2>World-class,<br>Cost-effective Composites</h2>
       <div class="stats-items">
         <div class="stat-row">
-          <img src="img/icon1.png" style="width: 20%;" alt="icon">
+          <img src="img/icon1.png" style="width: 20%;" alt="icon" loading="lazy" decoding="async">
           <div class="stat-row-text">
             <div class="lbl">over</div>
             <div class="num">
@@ -158,7 +174,7 @@
           </div>
         </div>
         <div class="stat-row">
-          <img src="img/icon2.png" id="only4802" style="width: 20%;" alt="icon">
+          <img src="img/icon2.png" id="only4802" style="width: 20%;" alt="icon" loading="lazy" decoding="async">
           <div class="stat-row-text">
             <div class="lbl">Export to</div>
             <div class="num">
@@ -169,7 +185,7 @@
       </div>
       <div class="stats-items" style="margin-top: 60px;">
         <div class="stat-row">
-          <img src="img/icon3.png" id="only480" style="width: 8%;" alt="icon">
+          <img src="img/icon3.png" id="only480" style="width: 8%;" alt="icon" loading="lazy" decoding="async">
           <div class="stat-row-text">
             <div class="lbl">Supplied to</div>
             <div class="num">
@@ -181,16 +197,16 @@
     </div>
     <div class="stats-right">
       <div class="stats-right-cell fadeIn">
-        <img src="img/wc1.png" alt="Car top view"/>
+        <img src="img/wc1.png" alt="Car top view" loading="lazy" decoding="async"/>
       </div>
       <div class="stats-right-cell fourthsec fadeIn">
-        <img src="img/wc2.png" alt="Blue sports car"/>
+        <img src="img/wc2.png" alt="Blue sports car" loading="lazy" decoding="async"/>
       </div>
       <div class="stats-right-cell fadeIn">
-        <img src="img/wc3.png" alt="Wind turbines"/>
+        <img src="img/wc3.png" alt="Wind turbines" loading="lazy" decoding="async"/>
       </div>
       <div class="stats-right-cell secondsec fadeIn">
-        <img src="img/wc4.png" alt="Jet engine"/>
+        <img src="img/wc4.png" alt="Jet engine" loading="lazy" decoding="async"/>
       </div>
     </div>
   <!-- </div> -->
@@ -208,13 +224,13 @@
     <!-- LEFT -->
     <div class="why-col">
       <div class="why-item fadeInUp">
-        <img src="img/icon4.png" alt="icon">
+        <img src="img/icon4.png" alt="icon" loading="lazy" decoding="async">
         <div>
           <h4>Rockman Advanced Composites is the composites division of Rockman Industries Ltd, part of the multi-billion-dollar Hero Group and a leader in auto components manufacturing in India.</h4>
         </div>
       </div>
       <div class="why-item fadeInUp">
-        <img src="img/icon5.png" alt="icon">
+        <img src="img/icon5.png" alt="icon" loading="lazy" decoding="async">
         <div>
           <h4>It is an ISO 9001:2015,  IATF 16949 and AS9100D certified enterprise with over 15 years of advanced composites design and manufacturing expertise.</h4>
         </div>
@@ -223,7 +239,7 @@
     <!-- CENTER -->
     <div class="why-center">
       <div class="why-oval fadeIn">
-        <img src="img/car_part1.png" alt="Car 3D wireframe"/>
+        <img src="img/car_part1.png" alt="Car 3D wireframe" loading="lazy" decoding="async"/>
       </div>
       <!-- <div class="why-wheel">
         <img src="img/wheel.png" alt="Wheel"/>
@@ -232,13 +248,13 @@
     <!-- RIGHT -->
     <div class="why-col right">
       <div class="why-item flip fadeInUp">
-        <img src="img/icon6.png" alt="icon">
+        <img src="img/icon6.png" alt="icon" loading="lazy" decoding="async">
         <div>
           <h4>The company specializes in delivering high-quality, innovative, and cost-effective advanced composite solutions.</h4>
         </div>
       </div>
       <div class="why-item flip fadeInUp">
-        <img src="img/icon7.png" alt="icon">
+        <img src="img/icon7.png" alt="icon" loading="lazy" decoding="async">
         <div>
           <h4>Operations are carried out from a purpose-built manufacturing facility located in the Special Economic Zone (SEZ), Surat, India.</h4>
         </div>
@@ -254,24 +270,24 @@
     <div class="sec-head pb-30"><h2>Innovating Across <em>Industries</em></h2></div>
     <div class="ind-strip">
       <div class="ind-cell fadeInUp" style="filter:brightness(1.15)">
-        <img src="img/industry4.png" alt="Aerospace"/>
+        <img src="img/industry4.png" alt="Aerospace" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Aerospace & Spacetech​</div>
       </div>
       <div class="ind-cell fadeInUp">
-        <img src="img/industry3.png" alt="Motorsport"/>
+        <img src="img/industry3.png" alt="Motorsport" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Motorsports & Automotive​</div>
       </div>
       <div class="ind-cell fadeInUp">
-        <img src="img/industry5.png" alt="Mass Transport"/>
+        <img src="img/industry5.png" alt="Mass Transport" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Mass Transport</div>
       </div>
 
       <div class="ind-cell fadeInUp">
-        <img src="img/industry1.png" alt="Luxury car"/>
+        <img src="img/industry1.png" alt="Luxury car" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Medical</div>
       </div>
       <div class="ind-cell fadeInUp">
-        <img src="img/industry2.png" alt="Motorcycle"/>
+        <img src="img/industry2.png" alt="Motorcycle" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Renewal Energy​</div>
       </div>
     </div>
@@ -282,7 +298,8 @@
 
 <div class="video-sec">
   <iframe
-    src="https://www.youtube.com/embed/D2VV2MlCROM?autoplay=1&mute=1&loop=1&playlist=D2VV2MlCROM&controls=0&playsinline=1"
+    id="yt-bg-video"
+    data-src="https://www.youtube.com/embed/D2VV2MlCROM?autoplay=1&mute=1&loop=1&playlist=D2VV2MlCROM&controls=0&playsinline=1"
     title="Carbon fiber"
     frameborder="0"
     allow="autoplay; encrypted-media; picture-in-picture"
@@ -292,6 +309,26 @@
   <div class="video-overlay"></div>
 </div>
 
+<script>
+(function(){
+  var iframe = document.getElementById('yt-bg-video');
+  if(!iframe) return;
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          iframe.src = iframe.dataset.src;
+          obs.disconnect();
+        }
+      });
+    }, {rootMargin:'200px'});
+    obs.observe(iframe);
+  } else {
+    iframe.src = iframe.dataset.src;
+  }
+})();
+</script>
+
 <!-- WORLD OF RAC -->
 <!-- <section class="world-rac">
   <div class="hero_container">
@@ -299,14 +336,14 @@
     <div class="rac-layout">
       <div class="rac-big-card">
         <div class="rac-big-img fadeIn">
-          <img src="img/news1.png" alt="Engine components"/>
+          <img src="img/news1.png" alt="Engine components" loading="lazy" decoding="async"/>
         </div>
         <h4>Leading Automotive Component Manufacturers in India Shaping the Industry</h4>
         <a href="#" class="read-more">Read more &rsaquo;</a>
       </div>
       <div class="rac-big-card">
         <div class="rac-big-img fadeIn">
-          <img src="img/news2.png" alt="Train"/>
+          <img src="img/news2.png" alt="Train" loading="lazy" decoding="async"/>
         </div>
         <h4>How to Choose the Right Aerospace Component Manufacturing Company for Quality and Innovation</h4>
         <a href="#" class="read-more">Read more &rsaquo;</a>
@@ -314,7 +351,7 @@
       <div class="rac-news">
         <div class="rac-news-item">
           <div class="rac-news-thumb fadeInUp">
-            <img src="img/news3.png" alt="Aerospace"/>
+            <img src="img/news3.png" alt="Aerospace" loading="lazy" decoding="async"/>
           </div>
           <div>
             <h5>Innovative Railway Composite Manufacturing Driving the Future of Sustainable Transportation</h5>
@@ -323,7 +360,7 @@
         </div>
         <div class="rac-news-item">
           <div class="rac-news-thumb fadeInDown">
-            <img src="img/news4.png" alt="Marine vessel"/>
+            <img src="img/news4.png" alt="Marine vessel" loading="lazy" decoding="async"/>
           </div>
           <div>
             <h5>Marine Composite Manufacturing for Durable and Lightweight Solutions in Modern Vessels</h5>
@@ -344,14 +381,14 @@
     <div class="rac-layout">
       <div class="rac-big-card" id="rac-post-0">
         <div class="rac-big-img fadeInUp">
-          <img src="img/news1.png" alt="Engine components"/>
+          <img src="img/news1.png" alt="Engine components" loading="lazy" decoding="async"/>
         </div>
         <h4>Leading Automotive Component Manufacturers in India Shaping the Industry</h4>
         <a href="#" class="read-more">Read more &rsaquo;</a>
       </div>
       <div class="rac-big-card" id="rac-post-1">
         <div class="rac-big-img fadeInUp">
-          <img src="img/news2.png" alt="Train"/>
+          <img src="img/news2.png" alt="Train" loading="lazy" decoding="async"/>
         </div>
         <h4>How to Choose the Right Aerospace Component Manufacturing Company for Quality and Innovation</h4>
         <a href="#" class="read-more">Read more &rsaquo;</a>
@@ -359,7 +396,7 @@
       <div class="rac-news">
         <div class="rac-news-item" id="rac-post-2">
           <div class="rac-news-thumb fadeInUp">
-            <img src="img/news3.png" alt="Aerospace"/>
+            <img src="img/news3.png" alt="Aerospace" loading="lazy" decoding="async"/>
           </div>
           <div class="rac-news-content">
             <h5>Innovative Railway Composite Manufacturing Driving the Future of Sustainable Transportation</h5>
@@ -368,7 +405,7 @@
         </div>
         <div class="rac-news-item" id="rac-post-3">
           <div class="rac-news-thumb fadeInUp">
-            <img src="img/news4.png" alt="Marine vessel"/>
+            <img src="img/news4.png" alt="Marine vessel" loading="lazy" decoding="async"/>
           </div>
           <div class="rac-news-content">
             <h5>Marine Composite Manufacturing for Durable and Lightweight Solutions in Modern Vessels</h5>
@@ -474,7 +511,7 @@
     
         <!-- BUILDING IMAGE -->
         <div class="building-wrapper fadeInUp">
-            <img src="img/join-team.png" alt="Building" class="building-img">
+            <img src="img/join-team.png" alt="Building" class="building-img" loading="lazy" decoding="async">
         </div>
 
     </div>
@@ -484,11 +521,12 @@
 <!-- FOOTER -->
 <div id="footer-placeholder"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-<script src="js/includes.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+<script src="js/includes.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
 
 <script>
+document.addEventListener('DOMContentLoaded', function() {
 var heroSwiper = new Swiper(".heroSwiper", {
     loop:true,
     speed:1200,
@@ -510,6 +548,7 @@ var heroSwiper = new Swiper(".heroSwiper", {
         el:".swiper-pagination",
         clickable:true
     }
+});
 });
 </script>
 

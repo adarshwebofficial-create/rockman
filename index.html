@@ -22,10 +22,10 @@
 
     <!-- Non-critical Fonts & Icons — deferred via media=print -->
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
         media="print" onload="this.media='all'"/>
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"/>
     </noscript>
 
     <link rel="stylesheet"
@@ -97,11 +97,11 @@
                 <div class="home_hero_container">
                     <div class="hero-content">
                         <h1>
-                            Leading  with Excellence 
+                            Leading with Excellence
                             <br>
-                           in Aerospace & 
+                            in Automotive &
                             <br>
-                           Automotive Composites
+                            Aerospace Composites
                         </h1>
                         <p>
                             Rockman Advanced Composites is your trusted partner for
@@ -169,8 +169,8 @@
           <div class="stat-row-text">
             <div class="lbl">over</div>
             <div class="num">
-              <div class="counter" data-target="30000">0+</div>
-               parts<br> Manufactured</div>
+              <div class="counter" data-target="450" data-suffix="K+">450K+</div>
+               Parts<br> Manufactured</div>
           </div>
         </div>
         <div class="stat-row">
@@ -299,7 +299,7 @@
 <div class="video-sec">
   <iframe
     id="yt-bg-video"
-    data-src="https://www.youtube.com/embed/D2VV2MlCROM?autoplay=1&mute=1&loop=1&playlist=D2VV2MlCROM&controls=0&playsinline=1"
+    data-src="https://www.youtube.com/embed/SQokWmaU_pc?autoplay=1&mute=1&loop=1&playlist=SQokWmaU_pc&controls=0&playsinline=1"
     title="Carbon fiber"
     frameborder="0"
     allow="autoplay; encrypted-media; picture-in-picture"
@@ -377,39 +377,43 @@
 
 <section class="world-rac">
   <div class="hero_container">
-    <div class="sec-head"><h2>World of <em>RAC</em></h2></div>
+    <div class="sec-head"><h2>News from <em>RAC</em></h2></div>
     <div class="rac-layout">
       <div class="rac-big-card" id="rac-post-0">
         <div class="rac-big-img fadeInUp">
-          <img src="img/news1.png" alt="Engine components" loading="lazy" decoding="async"/>
+          <a href="#" class="rac-img-link" style="display:block;width:100%;height:100%;">
+            <img src="img/blog-01.png" alt="Engine components" loading="lazy" decoding="async"/>
+          </a>
         </div>
         <h4>Leading Automotive Component Manufacturers in India Shaping the Industry</h4>
-        <a href="#" class="read-more">Read more &rsaquo;</a>
       </div>
       <div class="rac-big-card" id="rac-post-1">
         <div class="rac-big-img fadeInUp">
-          <img src="img/news2.png" alt="Train" loading="lazy" decoding="async"/>
+          <a href="#" class="rac-img-link" style="display:block;width:100%;height:100%;">
+            <img src="img/blog-02.png" alt="Train" loading="lazy" decoding="async"/>
+          </a>
         </div>
         <h4>How to Choose the Right Aerospace Component Manufacturing Company for Quality and Innovation</h4>
-        <a href="#" class="read-more">Read more &rsaquo;</a>
       </div>
       <div class="rac-news">
         <div class="rac-news-item" id="rac-post-2">
           <div class="rac-news-thumb fadeInUp">
-            <img src="img/news3.png" alt="Aerospace" loading="lazy" decoding="async"/>
+            <a href="#" class="rac-img-link" style="display:block;width:100%;height:100%;">
+              <img src="img/news3.png" alt="Aerospace" loading="lazy" decoding="async"/>
+            </a>
           </div>
           <div class="rac-news-content">
             <h5>Innovative Railway Composite Manufacturing Driving the Future of Sustainable Transportation</h5>
-            <a href="#" class="read-more">Read more &rsaquo;</a>
           </div>
         </div>
         <div class="rac-news-item" id="rac-post-3">
           <div class="rac-news-thumb fadeInUp">
-            <img src="img/news4.png" alt="Marine vessel" loading="lazy" decoding="async"/>
+            <a href="#" class="rac-img-link" style="display:block;width:100%;height:100%;">
+              <img src="img/news4.png" alt="Marine vessel" loading="lazy" decoding="async"/>
+            </a>
           </div>
           <div class="rac-news-content">
             <h5>Marine Composite Manufacturing for Durable and Lightweight Solutions in Modern Vessels</h5>
-            <a href="#" class="read-more">Read more &rsaquo;</a>
           </div>
         </div>
         <div class="rac-news-item rac-news-cta">
@@ -419,26 +423,6 @@
     </div>
   </div>
 </section>
-
-<script>
-  const counters = document.querySelectorAll(".counter");
-
-  counters.forEach(counter => {
-    const target = Number(counter.dataset.target);
-    let count = 28500;
-
-    const timer = setInterval(() => {
-      count++;
-
-      counter.textContent = count.toLocaleString() + "+";
-
-      if (count >= target) {
-        counter.textContent = target.toLocaleString() + "+";
-        clearInterval(timer);
-      }
-    }, 0);
-  });
-</script>
 
 <script>
 (function () {
@@ -459,18 +443,24 @@
 
         const img = slot.querySelector('img');
         const heading = slot.querySelector('h4, h5');
-        const link = slot.querySelector('a.read-more');
+        const links = slot.querySelectorAll('a.read-more, a.rac-img-link');
 
         if (img) {
-          img.src = imageUrl;
+          if (index === 0) {
+            img.src = 'img/blog-01.png';
+          } else if (index === 1) {
+            img.src = 'img/blog-02.png';
+          } else {
+            img.src = imageUrl;
+          }
           img.alt = imageAlt;
         }
         if (heading) {
           heading.innerHTML = post.title.rendered;
         }
-        if (link) {
+        links.forEach(function (link) {
           link.href = post.link;
-        }
+        });
       });
     })
     .catch(function (err) {

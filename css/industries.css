@@ -39,9 +39,9 @@
 }
 
 .intro-card h2 {
-    font-size: 40px;
-    line-height: normal;
-    margin-bottom: 25px;
+    font-size: 28px;
+    line-height: 1.35;
+    margin-bottom: 20px;
 }
 
 .intro-card p {
@@ -484,7 +484,7 @@ section.features.bike {
     }
 
     .intro-card h2 {
-        font-size: 34px;
+        font-size: 26px;
     }
 
     .feature-card {

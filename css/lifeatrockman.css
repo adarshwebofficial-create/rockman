@@ -884,6 +884,11 @@ span.lfmn {
     }
 }
 
+.life-intro .intro-right h1,
+.life-intro .intro-right h2 {
+    color: #fff !important;
+}
+
 @media (min-width: 1025px) {
     .intro-container,
     .culture-container {

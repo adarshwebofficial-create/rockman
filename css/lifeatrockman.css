@@ -883,3 +883,19 @@ span.lfmn {
         text-align: center;
     }
 }
+
+@media (min-width: 1025px) {
+    .intro-container,
+    .culture-container {
+        width: 100%;
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 0 30px;
+        box-sizing: border-box;
+    }
+
+    .career-apply-section .hero_container {
+        max-width: 1380px;
+        margin: 0 auto;
+    }
+}

@@ -277,41 +277,41 @@
                 </div>
 
                 <div class="career-form-box-new reveal">
-                    <form>
+                    <form data-form-type="Career">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label>Your Name</label>
-                                <input type="text">
+                                <input type="text" name="name" required>
                             </div>
                             <div class="form-group">
                                 <label>Your Email</label>
-                                <input type="email">
+                                <input type="email" name="email" required>
                             </div>
                             <div class="form-group">
                                 <label>Phone Number</label>
-                                <input type="text">
+                                <input type="text" name="phone" required>
                             </div>
                             <div class="form-group">
                                 <label>Current Location</label>
-                                <input type="text">
+                                <input type="text" name="location">
                             </div>
                             <div class="form-group">
                                 <label>Qualification</label>
-                                <input type="text">
+                                <input type="text" name="qualification">
                             </div>
                             <div class="form-group">
                                 <label>Work Experience (Years)</label>
-                                <input type="text">
+                                <input type="text" name="experience">
                             </div>
                         </div>
                         <div class="form-group full-width">
                             <label>Job Opening</label>
 
-                            <select>
-                                <option>Select a position</option>
-                                <option>Design Engineer</option>
-                                <option>Production Engineer</option>
-                                <option>Quality Engineer</option>
+                            <select name="position">
+                                <option value="">Select a position</option>
+                                <option value="Design Engineer">Design Engineer</option>
+                                <option value="Production Engineer">Production Engineer</option>
+                                <option value="Quality Engineer">Quality Engineer</option>
                             </select>
                         </div>
                         <div class="form-group full-width">
@@ -336,15 +336,15 @@
 
                                 <span>PDF, DOC, DOCX (Max 10MB)</span>
 
-                                <input type="file">
+                                <input type="file" name="resume" accept=".pdf,.doc,.docx">
                             </div>
 
                         </div>
                         <div class="form-group full-width">
                             <label>Your Message</label>
-                            <textarea></textarea>
+                            <textarea name="message"></textarea>
                         </div>
-                        <button>
+                        <button type="submit">
                             Submit Application
                         </button>
                     </form>
@@ -398,5 +398,6 @@
         reveals.forEach(el => observer.observe(el));
     </script>
     <script src="js/includes.js"></script>
+    <script src="js/forms.js"></script>
 </body>
 </html>

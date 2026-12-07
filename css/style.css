@@ -1328,7 +1328,7 @@ a.contact-btn.abt:hover {
 }
 .our-values.our_facilities {
   background: #fff;
-  padding: 70px 0 90px;
+  padding: 70px 40px 90px;
 }
 .rac-content h1,
 .values-title {
@@ -1348,6 +1348,9 @@ a.contact-btn.abt:hover {
 .values-grid.grid_facilities {
   grid-template-columns: repeat(3, 1fr);
   gap: 15px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 .values-grid.grid_manufacturing {
   grid-template-columns: repeat(5, 1fr);

@@ -416,7 +416,7 @@
             <h5>Marine Composite Manufacturing for Durable and Lightweight Solutions in Modern Vessels</h5>
           </div>
         </div>
-        <div class="rac-news-item rac-news-cta">
+        <div class="rac-news-item rac-news-cta" style="display: none;">
           <a href="blog.html" class="unlock-cta-btn" style="text-decoration: none;">See More Blogs</a>
         </div>
       </div>
@@ -426,34 +426,56 @@
 
 <script>
 (function () {
-  fetch('https://rockmanac.com/wp-json/wp/v2/posts?per_page=4&page=2&_embed&orderby=date&order=desc')
+  var section = document.querySelector('.world-rac');
+  var apiBase = 'https://rockmanac.com/wp-json/wp/v2';
+
+  fetch(apiBase + '/categories?slug=news')
     .then(function (response) {
-      if (!response.ok) throw new Error('Network response was not ok');
+      if (!response.ok) throw new Error('Category fetch failed');
+      return response.json();
+    })
+    .then(function (categories) {
+      if (!categories || !categories.length) {
+        if (section) section.style.display = 'none';
+        return null;
+      }
+      var newsCatId = categories[0].id;
+      return fetch(apiBase + '/posts?categories=' + newsCatId + '&per_page=4&_embed&orderby=date&order=desc');
+    })
+    .then(function (response) {
+      if (!response) return null;
+      if (!response.ok) throw new Error('News posts fetch failed');
       return response.json();
     })
     .then(function (posts) {
-      posts.forEach(function (post, index) {
-        const slot = document.getElementById('rac-post-' + index);
-        if (!slot) return;
+      if (!posts) return;
+      if (!posts.length) {
+        if (section) section.style.display = 'none';
+        return;
+      }
 
-        const media = post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0];
-        // const imageUrl = (media && media.source_url) || 'https://via.placeholder.com/400x225?text=No+Image';
-        const imageUrl = (media && media.source_url) || 'img/news1.png';
-        const imageAlt = (media && media.alt_text) || post.title.rendered;
+      for (var index = 0; index < 4; index++) {
+        var slot = document.getElementById('rac-post-' + index);
+        if (!slot) continue;
 
-        const img = slot.querySelector('img');
-        const heading = slot.querySelector('h4, h5');
-        const links = slot.querySelectorAll('a.read-more, a.rac-img-link');
+        var post = posts[index];
+        if (!post) {
+          slot.style.display = 'none';
+          continue;
+        }
+
+        var media = post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0];
+        var imageUrl = (media && media.source_url) || 'img/news1.png';
+        var imageAlt = (media && media.alt_text) || post.title.rendered;
+
+        var img = slot.querySelector('img');
+        var heading = slot.querySelector('h4, h5');
+        var links = slot.querySelectorAll('a.read-more, a.rac-img-link');
 
         if (img) {
-          if (index === 0) {
-            img.src = 'img/blog-01.png';
-          } else if (index === 1) {
-            img.src = 'img/blog-02.png';
-          } else {
-            img.src = imageUrl;
-          }
+          img.src = imageUrl;
           img.alt = imageAlt;
+          img.style.objectPosition = '';
         }
         if (heading) {
           heading.innerHTML = post.title.rendered;
@@ -461,11 +483,11 @@
         links.forEach(function (link) {
           link.href = post.link;
         });
-      });
+      }
     })
     .catch(function (err) {
-      // Fail silently on homepage — keep the static fallback content in place
-      console.error('World of RAC feed error:', err);
+      if (section) section.style.display = 'none';
+      console.error('News from RAC feed error:', err);
     });
 })();
 </script>

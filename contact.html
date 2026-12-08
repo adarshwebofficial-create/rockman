@@ -29,110 +29,292 @@
     </div>
 </section>
 
+<style>
+    .contact-section {
+        background: #fff;
+        padding: 80px 0 76px;
+    }
+    .contact-section .contact-container {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 0 28px;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 64px;
+        align-items: start;
+    }
+    .contact-intro {
+        padding-top: 12px;
+    }
+    .contact-intro .contact-kicker {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        color: #111;
+        margin-bottom: 6px;
+    }
+    .contact-intro h1 {
+        font-size: 40px;
+        font-weight: 700;
+        color: #111;
+        margin: 0 0 14px;
+        line-height: 1.2;
+    }
+    .contact-intro p {
+        color: #222;
+        line-height: 1.55;
+        max-width: 390px;
+        margin: 0;
+    }
+    .contact-section .contact-form-box {
+        background: #fff;
+        border-radius: 16px;
+        padding: 48px 44px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        border: 1px solid #f0f0f0;
+    }
+    .contact-section .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px 44px;
+    }
+    .contact-section .contact-field {
+        position: relative;
+    }
+    .contact-section .contact-field.full-width {
+        grid-column: 1 / -1;
+    }
+    .contact-section .contact-field input,
+    .contact-section .contact-field textarea {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #666;
+        border-radius: 0;
+        padding: 8px 0;
+        font-size: 15px;
+        color: #111;
+        outline: none;
+        box-shadow: none;
+        transition: border-color .2s ease;
+    }
+    .contact-section .contact-field input::placeholder,
+    .contact-section .contact-field textarea::placeholder {
+        color: #222;
+        opacity: 1;
+    }
+    .contact-section .contact-field textarea {
+        resize: none;
+        min-height: 39px;
+        line-height: 1.5;
+        overflow: hidden;
+    }
+    .contact-section .contact-field input:focus,
+    .contact-section .contact-field textarea:focus {
+        border-bottom-color: #f05a22;
+    }
+    .contact-section .contact-submit-btn {
+        margin-top: 32px;
+        background: #f05a22;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 34px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background .25s ease;
+        width: auto;
+        height: auto;
+        display: inline-block;
+    }
+    .contact-section .contact-submit-btn:hover {
+        background: #123c91;
+    }
+    .offices-banner {
+        background: #f05a22;
+        padding: 22px 20px;
+        text-align: center;
+    }
+    .offices-banner h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: #fff;
+    }
+    .offices-section {
+        background: #fff;
+        padding: 56px 0 72px;
+    }
+    .offices-container {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 0 28px;
+    }
+    .offices-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+    .office-card {
+        background: #ebebeb;
+        border-radius: 12px;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .office-card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #111;
+        margin: 0 0 12px;
+    }
+    .office-card p {
+        font-size: 15px !important;
+        color: #222;
+        line-height: 1.55;
+        margin: 0 0 20px;
+    }
+    .office-card .office-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #111;
+        text-decoration: none;
+    }
+    @media (max-width: 991px) {
+        .contact-section .contact-container {
+            grid-template-columns: 1fr;
+            gap: 36px;
+        }
+        .offices-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 640px) {
+        .contact-section {
+            padding: 55px 0;
+        }
+        .contact-section .contact-container,
+        .offices-container {
+            padding: 0 20px;
+        }
+        .contact-intro h1 {
+            font-size: 32px;
+        }
+        .contact-section .contact-form-box {
+            padding: 32px 22px;
+        }
+        .contact-section .contact-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        .contact-section .contact-submit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
 <section class="contact-section">
     <div class="contact-container">
-        <!-- LEFT FORM -->
+        <!-- LEFT INTRO -->
+        <div class="contact-intro">
+            <span class="contact-kicker">Get in Touch</span>
+            <h1>Let&rsquo;s Connect</h1>
+            <p>Have a question, a project idea or need more information? Fill in the details and we&rsquo;ll get back to you soon.</p>
+        </div>
+
+        <!-- RIGHT FORM CARD -->
         <div class="contact-form-box">
-            <h1>Get in Touch</h1>
             <form data-form-type="Contact">
                 <div class="contact-grid">
-
-                    <div class="form-group">
-                        <label>Name</label>
-                        <input type="text" name="name" required>
+                    <div class="contact-field">
+                        <input type="text" name="name" placeholder="Your Name" required>
                     </div>
 
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="text" name="phone" required>
+                    <div class="contact-field">
+                        <input type="text" name="phone" placeholder="Phone Number" required>
                     </div>
 
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" name="email" required>
+                    <div class="contact-field">
+                        <input type="email" name="email" placeholder="Email Address" required>
                     </div>
 
-                    <div class="form-group">
-                        <label>Designation</label>
-                        <input type="text" name="designation">
+                    <div class="contact-field">
+                        <input type="text" name="designation" placeholder="Designation">
                     </div>
 
+                    <div class="contact-field full-width">
+                        <input type="text" name="firmName" placeholder="Firm's Name">
+                    </div>
+
+                    <div class="contact-field full-width">
+                        <textarea name="message" rows="1" placeholder="Message" required></textarea>
+                    </div>
                 </div>
 
-                <div class="form-group full-width">
-                    <label>Firm's Name</label>
-                    <input type="text" name="firmName">
-                </div>
-
-                <div class="form-group full-width">
-                    <label>Message</label>
-                    <textarea name="message" required></textarea>
-                </div>
-
-                <button type="submit" class="contact-btn cntct">
+                <button type="submit" class="contact-submit-btn">
                     Send Message
                 </button>
-
             </form>
-
         </div>
-
-        <!-- RIGHT CONTACT DETAILS -->
-
-        <div class="contact-info">
-
-            <div class="info-card fadeInUp">
-
-                <h3>Factory HQ</h3>
-
-                <p>
-                    Rockman Advanced Composites Pvt Ltd<br>
-                    184,185 & 194,195, SurSEZ, GIDC Sachin,
-                    Surat, <br>Gujarat, India – 394230
-                </p>
-
-                <span>
-                    ☎ +91-9913755855, 0261 2998878
-                </span>
-
-            </div>
-
-            <div class="info-card fadeInUp">
-
-                <h3>UK Office</h3>
-
-                <p>
-                    Project 12 Limited,<br>
-                    Thorpe Lane, Banbury,
-                    Oxon, OX16 4UT
-                </p>
-
-                <span>
-                    🌐 www.project-12.co.uk
-                </span>
-
-            </div>
-
-            <div class="info-card fadeInUp">
-
-                <h3>Registered Office</h3>
-
-                <p>
-                    Plot No. 04, Khasra No. 382,<br>
-                    Village Sultanpur, MG Road,<br>
-                    New Delhi 110030
-                </p>
-
-                <span>
-                    ✉ info@rockmanac.com
-                </span>
-
-            </div>
-
-        </div>
-
     </div>
+</section>
 
+<!-- OUR OFFICES BANNER -->
+<section class="offices-banner">
+    <h1>Our Offices</h1>
+</section>
+
+<!-- OUR OFFICES CARDS -->
+<section class="offices-section">
+    <div class="offices-container">
+        <div class="offices-grid">
+            <div class="office-card fadeInUp">
+                <div>
+                    <h3>Factory HQ</h3>
+                    <p>
+                        Rockman Advanced Composites Pvt Ltd<br>
+                        184,185 &amp; 194,195, SurSEZ, GIDC Sachin,<br>
+                        Surat, Gujarat, India &ndash; 394230
+                    </p>
+                </div>
+                <a href="tel:+919913755855" class="office-meta">
+                    <i class="bi bi-telephone-fill"></i> +91-9913755855, 0261 2998878
+                </a>
+            </div>
+
+            <div class="office-card fadeInUp">
+                <div>
+                    <h3>UK Office</h3>
+                    <p>
+                        Project 12 Limited,<br>
+                        Thorpe Lane, Banbury, Oxon, OX16 4UT
+                    </p>
+                </div>
+                <a href="https://www.project-12.co.uk" target="_blank" rel="noopener noreferrer" class="office-meta">
+                    <i class="bi bi-globe"></i> www.project-12.co.uk
+                </a>
+            </div>
+
+            <div class="office-card fadeInUp">
+                <div>
+                    <h3>Registered Office</h3>
+                    <p>
+                        Plot No. 04, Khasra No. 382,<br>
+                        Village Sultanpur, MG Road,<br>
+                        New Delhi 110030
+                    </p>
+                </div>
+                <a href="mailto:info@rockmanac.com" class="office-meta">
+                    <i class="bi bi-envelope-fill"></i> info@rockmanac.com
+                </a>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- FOOTER -->

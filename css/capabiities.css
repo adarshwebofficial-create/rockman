@@ -35,6 +35,7 @@ GRID
     align-items:stretch;
 }
 
+
 /*==========================
 CARD
 ==========================*/
@@ -308,6 +309,10 @@ CONTENT
     .capability-card{
         max-width:100%;
     }
+
+    .info-content h3{
+    text-align: center;
+}
     .capability-image{
         aspect-ratio:16/11;
     }

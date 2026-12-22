@@ -266,6 +266,17 @@ img {
   height: 2px;
   background: #fff;
   border-radius: 1px;
+  transition: transform 0.28s ease, opacity 0.2s ease;
+  transform-origin: center;
+}
+.hbg.active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.hbg.active span:nth-child(2) {
+  opacity: 0;
+}
+.hbg.active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 .heroSwiper .swiper-slide {
   overflow: hidden;
@@ -1313,14 +1324,33 @@ footer {
 }
 .soc i {
   width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   flex-shrink: 0;
+}
+.soc img.soc-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transform: scale(1.18);
 }
 .soc:hover {
   background: #f05a22;
   border-color: #f05a22;
   color: #fff;
   padding-left: 10px;
+}
+.soc:hover img.soc-icon {
+  opacity: 1;
+  filter: brightness(0) invert(1);
 }
 .footer-col h4,
 .footer-office-label {
@@ -2178,6 +2208,10 @@ footer {
   .why-grid {
     grid-template-columns: 1fr;
   }
+  .ind-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
   .why-grid {
     gap: 50px;
   }
@@ -2185,11 +2219,18 @@ footer {
     line-height: 1.5;
   }
   .ind-strip {
-    margin: 30px 10px;
+    margin: 24px 0;
   }
   .ind-cell {
-    height: 250px;
+    height: 185px;
     overflow: hidden;
+  }
+  .ind-lbl {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.5px !important;
   }
   .video-sec {
     height: 220px;
@@ -2227,8 +2268,32 @@ footer {
   .footer-addr p,
   .footer-col ul a,
   .footer-office-addr,
-  .footer-phone {
-    font-size: 16px;
+  .footer-phone,
+  .footer-contact-link {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  footer {
+    padding: 28px 16px 0;
+  }
+  .footer-brand-logo {
+    margin-bottom: 14px;
+  }
+  .footer-brand-logo img {
+    max-width: 140px;
+    height: auto;
+  }
+  .footer-top {
+    gap: 16px;
+    padding-bottom: 22px;
+  }
+  .footer-col ul li {
+    margin-bottom: 6px;
+  }
+  .footer-bottom {
+    padding: 14px 0;
+    font-size: 12.5px;
+    gap: 8px;
   }
   .footer-col ul {
     padding-left: 0 !important;

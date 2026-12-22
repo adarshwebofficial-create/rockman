@@ -49,6 +49,59 @@
             src: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6") format("woff2");
             font-display: swap;
         }
+
+        @media (max-width: 767px) {
+            /* Center arrow icons inside circular buttons */
+            .hero-slider .hero-next,
+            .hero-slider .hero-prev {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+            }
+
+            .hero-slider .hero-next .bi,
+            .hero-slider .hero-prev .bi {
+                position: static;
+                top: auto;
+                right: auto;
+                line-height: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* Move Explore More button down below the product */
+            .hero-slider .home_hero_container {
+                left: 0;
+                padding: 115px 20px 90px;
+                justify-content: center;
+            }
+
+            .hero-slider .hero-content {
+                width: 100%;
+                max-width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero-slider .hero-content p {
+                margin-bottom: 0;
+            }
+
+            .hero-slider .hero-content .hero-btn {
+                margin-top: auto;
+            }
+
+            /* Center satellite image inside Aerospace & Spacetech card on mobile */
+            .industries .ind-cell:first-child img {
+                object-position: center 30%;
+            }
+        }
     </style>
 </head>
 
@@ -82,7 +135,7 @@
                         </p>
                         <a href="#" class="hero-btn">
                             Explore More
-                            <i class="bi bi-arrow-right"></i>
+                            <i class="bi bi-chevron-right"></i>
                         </a>
                     </div>
                 </div>
@@ -109,7 +162,7 @@
                         </p>
                         <a href="#" class="hero-btn">
                             Explore More
-                            <i class="bi bi-arrow-right"></i>
+                            <i class="bi bi-chevron-right"></i>
                         </a>
                     </div>
                 </div>
@@ -136,7 +189,7 @@
                         </p>
                         <a href="#" class="hero-btn">
                             Explore More
-                            <i class="bi bi-arrow-right"></i>
+                            <i class="bi bi-chevron-right"></i>
                         </a>
                     </div>
                 </div>
@@ -269,27 +322,27 @@
   <div class="hero_container">
     <div class="sec-head pb-30"><h1>Innovating Across <em>Industries</em></h1></div>
     <div class="ind-strip">
-      <div class="ind-cell fadeInUp" style="filter:brightness(1.15)">
+      <a href="aerospace.html" class="ind-cell fadeInUp" style="filter:brightness(1.15);display:block;text-decoration:none;color:inherit;">
         <img src="img/industry4.png" alt="Aerospace" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Aerospace & Spacetech​</div>
-      </div>
-      <div class="ind-cell fadeInUp">
+      </a>
+      <a href="motorsports.html" class="ind-cell fadeInUp" style="display:block;text-decoration:none;color:inherit;">
         <img src="img/industry3.png" alt="Motorsport" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Motorsports & Automotive​</div>
-      </div>
-      <div class="ind-cell fadeInUp">
+      </a>
+      <a href="mass-transport.html" class="ind-cell fadeInUp" style="display:block;text-decoration:none;color:inherit;">
         <img src="img/industry5.png" alt="Mass Transport" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Mass Transport</div>
-      </div>
+      </a>
 
-      <div class="ind-cell fadeInUp">
+      <a href="medical.html" class="ind-cell fadeInUp" style="display:block;text-decoration:none;color:inherit;">
         <img src="img/industry1.png" alt="Luxury car" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Medical</div>
-      </div>
-      <div class="ind-cell fadeInUp">
+      </a>
+      <a href="renewableEnergy.html" class="ind-cell fadeInUp" style="display:block;text-decoration:none;color:inherit;">
         <img src="img/industry2.png" alt="Motorcycle" loading="lazy" decoding="async"/>
         <div class="ind-lbl">Renewal Energy​</div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -502,7 +555,7 @@
     <p>Explore our advanced composites capabilitites,manufacturing infrastructure certifications, and industry applications.</p>
     <div>
     <a href="assets/Rockman-Brochure-2026.pdf" class="unlock-cta-btn" style="text-decoration: none;" download><i class="bi bi-book"></i> Explore Our Brochure </a>
-    <a href="rk-advance-composites.html" class="contact-btn abt" style="text-decoration: none;"><i class="bi bi-arrow-up-right"></i> About RAC</a>
+    <a href="rk-advance-composites.html" class="contact-btn abt" style="text-decoration: none;"><i class="bi bi-chevron-right"></i> About RAC</a>
     </div>
   </div>
   
@@ -565,7 +618,7 @@ var heroSwiper = new Swiper(".heroSwiper", {
 </script>
 
 <button id="backToTop" title="Back to Top" aria-label="Scroll to top">
-    &#8593;
+    <i class="bi bi-chevron-up" style="font-size: 20px; line-height: 1; vertical-align: 4px;"></i>
 </button>
 <script>
   const backToTop = document.getElementById("backToTop");

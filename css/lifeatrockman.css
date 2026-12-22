@@ -784,8 +784,25 @@ span.lfmn {
     }
 
     .ignite-gallery {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .ignite-gallery .moment-card:nth-child(3n+1),
+    .moment-grid .moment-card:nth-child(3n+1) {
+        grid-column: 1 / -1;
+    }
+
+    .ignite-gallery .moment-card:nth-child(3n+1) img,
+    .moment-grid .moment-card:nth-child(3n+1) img {
+        height: 210px;
+        object-fit: cover;
+    }
+
+    .ignite-gallery .moment-card:not(:nth-child(3n+1)) img,
+    .moment-grid .moment-card:not(:nth-child(3n+1)) img {
+        height: 130px;
+        object-fit: cover;
     }
 
     .gallery-item img {
@@ -817,9 +834,37 @@ span.lfmn {
     }
 
     .moment-grid,
-    .opening-grid,
+    .opening-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
     .career-fields {
         grid-template-columns: 1fr;
+    }
+
+    .opening-card {
+        padding: 14px;
+        background: transparent;
+        color: #111111;
+    }
+
+    .opening-card h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+        color: #111111;
+    }
+
+    .opening-card p {
+        font-size: 12.5px;
+        line-height: 1.35;
+        margin-bottom: 10px;
+        color: #333333;
+    }
+
+    .opening-card a {
+        padding: 7px 12px;
+        font-size: 12.5px;
     }
 
     .career-office img {

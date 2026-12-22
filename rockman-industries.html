@@ -6,14 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rockman Advanced Composites - Rockman Industries</title>
     <link rel="icon" type="image/x-icon" href="img/logo1.png">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="css/globe.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
+    <style>
+        .feature-box h3 {
+            text-align: left !important;
+        }
+        @media (min-width: 1025px) {
+            .portfolio-section {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .portfolio-container {
+                width: 100%;
+                max-width: 1380px;
+                margin: 0 auto;
+                padding: 0 30px;
+                box-sizing: border-box;
+            }
+        }
+        @media (min-width: 768px) and (max-width: 991px) {
+            .career-hero.hero-full-mobile .career-overlay {
+                top: 55px;
+            }
+            .career-hero.hero-full-mobile .industry-info-card {
+                top: auto;
+                bottom: 32px;
+                transform: none;
+                left: 0;
+                right: 0;
+                margin: 0 auto;
+                width: 90%;
+            }
+        }
+        @media (max-width: 991px) {
+            .rockman-about {
+                padding: 40px 20px 24px;
+            }
+            .portfolio-section {
+                padding: 28px 20px 50px;
+            }
+            .portfolio-head {
+                margin-bottom: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -22,25 +67,26 @@
 
 
 
-<section class="career-hero hero-full-mobile">
-     <a href="https://www.rockman.in/" alt="website" style="text-decoration: none;">
-        <!-- Desktop Banner -->
-        <img src="img/rockman_industries_banner.png" class="desktop-banner"  alt="rockman_industries_banner">
+    <section class="career-hero hero-full-mobile">
+        <a href="https://www.rockman.in/" alt="website" style="text-decoration: none;">
+            <!-- Desktop Banner -->
+            <img src="img/rockman_industries_banner.png" class="desktop-banner" alt="rockman_industries_banner">
 
-        <!-- Mobile Banner -->
-        <img src="img/about/rockman_industries_banner_mobile.png" class="mobile-banner"  alt="rockman_industries_banner">
+            <!-- Mobile Banner -->
+            <img src="img/about/rockman_industries_banner_mobile.png" class="mobile-banner"
+                alt="rockman_industries_banner">
 
-        <div class="career-overlay">
-            <div class="career-content">
-                <h1 class="fadeInUp">Industry-Leading <br> Auto-component Manufacturers</h1>
+            <div class="career-overlay">
+                <div class="career-content">
+                    <h1 class="fadeInUp">Industry-Leading <br> Auto-component Manufacturers</h1>
                     <p>A Journey that created a story</p>
+                </div>
             </div>
-        </div>
 
-        <div class="industry-info-card fadeIn">
+            <div class="industry-info-card fadeIn">
                 <div class="info-row">
                     <div class="info-icon">
-                        <img src="img/aluminium_icon.png" alt="" >
+                        <img src="img/aluminium_icon.png" alt="">
                     </div>
 
                     <div class="info-content">
@@ -80,9 +126,9 @@
 
                 </div>
 
-        </div>
-    </a>
-</section>
+            </div>
+        </a>
+    </section>
 
 
     <!-- <section class="career-hero">
@@ -197,71 +243,75 @@
     </section>
 
 
-    
+
     <!-- PRODUCT PORTFOLIO -->
-<section class="portfolio-section">
-    <div class="portfolio-container">
-        <div class="portfolio-head fadeInUp">
-            <h1>Product Portfolio</h1>
-            <p class="portfolio-sub">Castings To Carbon Components &ndash; Quality Is A Constant</p>
+    <section class="portfolio-section">
+        <div class="portfolio-container">
+            <div class="portfolio-head fadeInUp">
+                <h1>Product Portfolio</h1>
+                <p class="portfolio-sub">Castings To Carbon Components &ndash; Quality Is A Constant</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-card dark fadeInUp">
+                    <div class="portfolio-img-ring">
+                        <div class="portfolio-img-wrap">
+                            <img src="img/portfolio/aluminium-castings.png" alt="Aluminium Castings" loading="lazy"
+                                decoding="async">
+                        </div>
+                    </div>
+                    <h3>Aluminium Castings</h3>
+                    <p>Advanced-grade complex die-cast components and finished parts for automotives.</p>
+                </div>
+
+                <div class="portfolio-card light fadeInUp">
+                    <div class="portfolio-img-ring">
+                        <div class="portfolio-img-wrap">
+                            <img src="img/portfolio/alloy-wheels.png" alt="Alloy Wheels" loading="lazy"
+                                decoding="async">
+                        </div>
+                    </div>
+                    <h3>Alloy Wheels</h3>
+                    <p>Completely automated production of alloy wheels for two and four wheelers.</p>
+                </div>
+
+                <div class="portfolio-card dark fadeInUp">
+                    <div class="portfolio-img-ring">
+                        <div class="portfolio-img-wrap">
+                            <img src="img/portfolio/auto-chains.png" alt="Auto Chains" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <h3>Auto Chains</h3>
+                    <p>Two &amp; three wheeler auto chains of superior quality and durability.</p>
+                </div>
+
+                <div class="portfolio-card light fadeInUp">
+                    <div class="portfolio-img-ring">
+                        <div class="portfolio-img-wrap">
+                            <img src="img/portfolio/carbon-composites.png" alt="Carbon Composites" loading="lazy"
+                                decoding="async">
+                        </div>
+                    </div>
+                    <h3>Carbon Composites</h3>
+                    <p>Complex carbon parts and assemblies simplified with a certified production process.</p>
+                </div>
+
+                <div class="portfolio-card dark fadeInUp">
+                    <div class="portfolio-img-ring">
+                        <div class="portfolio-img-wrap">
+                            <img src="img/portfolio/industrial-chains.png" alt="Industrial Chains" loading="lazy"
+                                decoding="async">
+                        </div>
+                    </div>
+                    <h3>Industrial Chains</h3>
+                    <p>Heavy-duty chains built for superior tensile strength and durability.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="portfolio-grid">
-            <div class="portfolio-card dark fadeInUp">
-                <div class="portfolio-img-ring">
-                    <div class="portfolio-img-wrap">
-                        <img src="img/portfolio/aluminium-castings.png" alt="Aluminium Castings" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <h3>Aluminium Castings</h3>
-                <p>Advanced-grade complex die-cast components and finished parts for automotives.</p>
-            </div>
 
-            <div class="portfolio-card light fadeInUp">
-                <div class="portfolio-img-ring">
-                    <div class="portfolio-img-wrap">
-                        <img src="img/portfolio/alloy-wheels.png" alt="Alloy Wheels" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <h3>Alloy Wheels</h3>
-                <p>Completely automated production of alloy wheels for two and four wheelers.</p>
-            </div>
-
-            <div class="portfolio-card dark fadeInUp">
-                <div class="portfolio-img-ring">
-                    <div class="portfolio-img-wrap">
-                        <img src="img/portfolio/auto-chains.png" alt="Auto Chains" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <h3>Auto Chains</h3>
-                <p>Two &amp; three wheeler auto chains of superior quality and durability.</p>
-            </div>
-
-            <div class="portfolio-card light fadeInUp">
-                <div class="portfolio-img-ring">
-                    <div class="portfolio-img-wrap">
-                        <img src="img/portfolio/carbon-composites.png" alt="Carbon Composites" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <h3>Carbon Composites</h3>
-                <p>Complex carbon parts and assemblies simplified with a certified production process.</p>
-            </div>
-
-            <div class="portfolio-card dark fadeInUp">
-                <div class="portfolio-img-ring">
-                    <div class="portfolio-img-wrap">
-                        <img src="img/portfolio/industrial-chains.png" alt="Industrial Chains" loading="lazy" decoding="async">
-                    </div>
-                </div>
-                <h3>Industrial Chains</h3>
-                <p>Heavy-duty chains built for superior tensile strength and durability.</p>
-            </div>
-        </div>
     </div>
-</section>
-
-
-</div>
 
 
 
@@ -269,60 +319,60 @@
     <a href="https://www.rockman.in/" target="_blank"><button class="floating-btn">Visit Our Website</button></a>
     <!-- FOOTER -->
     <div id="footer-placeholder"></div>
-<!-- SWIPER JS -- MUST COME BEFORE OUR CUSTOM JS -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- SWIPER JS -- MUST COME BEFORE OUR CUSTOM JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwxH9j09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwxH9j09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 
-<!-- JOURNEY + DIRECTOR SLIDER -->
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    /* DIRECTOR SWIPER */
-    const directorElement =
-        document.querySelector(".directorSwiper");
+    <!-- JOURNEY + DIRECTOR SLIDER -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            /* DIRECTOR SWIPER */
+            const directorElement =
+                document.querySelector(".directorSwiper");
 
-    if (directorElement) {
-        new Swiper(".directorSwiper", {
-            slidesPerView: 4,
-            slidesPerGroup: 1,
-            spaceBetween: 30,
-            speed: 800,
-            loop: true,
-            navigation: {
-                nextEl: ".director-next",
-                prevEl: ".director-prev"
-            },
-            breakpoints: {
-                0: {
-                    slidesPerView: 1,
-                    slidesPerGroup: 1,
-                    spaceBetween: 15
-                },
-                576: {
-                    slidesPerView: 2,
-                    slidesPerGroup: 1,
-                    spaceBetween: 20
-                },
-                768: {
-                    slidesPerView: 3,
-                    slidesPerGroup: 1,
-                    spaceBetween: 25
-                },
-                1200: {
+            if (directorElement) {
+                new Swiper(".directorSwiper", {
                     slidesPerView: 4,
                     slidesPerGroup: 1,
-                    spaceBetween: 30
-                }
+                    spaceBetween: 30,
+                    speed: 800,
+                    loop: true,
+                    navigation: {
+                        nextEl: ".director-next",
+                        prevEl: ".director-prev"
+                    },
+                    breakpoints: {
+                        0: {
+                            slidesPerView: 1,
+                            slidesPerGroup: 1,
+                            spaceBetween: 15
+                        },
+                        576: {
+                            slidesPerView: 2,
+                            slidesPerGroup: 1,
+                            spaceBetween: 20
+                        },
+                        768: {
+                            slidesPerView: 3,
+                            slidesPerGroup: 1,
+                            spaceBetween: 25
+                        },
+                        1200: {
+                            slidesPerView: 4,
+                            slidesPerGroup: 1,
+                            spaceBetween: 30
+                        }
+                    }
+                });
             }
         });
-    }
-});
-</script>
+    </script>
 
-<!-- YOUR EXISTING INCLUDES JS -->
-<script src="js/includes.js"></script>
+    <!-- YOUR EXISTING INCLUDES JS -->
+    <script src="js/includes.js"></script>
 
 </body>
 

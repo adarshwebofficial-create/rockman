@@ -907,93 +907,93 @@ a.contact-btn.abt:hover {
 }
 @media (max-width: 767px) {
   .journey-section {
-    padding: 70px 0;
+    padding: 44px 0;
   }
   .journey-container {
     width: 94%;
   }
   .journey-container h1 {
-    font-size: 30px;
-    margin-bottom: 40px;
+    font-size: 26px;
+    margin-bottom: 24px;
   }
   .journey-slider-wrap {
     gap: 8px;
   }
   .journeySwiper {
-    width: calc(100% - 92px);
-    padding: 15px 0 20px;
+    width: calc(100% - 80px);
+    padding: 10px 0 14px;
   }
   .journeySwiper::before {
     top: 78px;
   }
   .journey-next,
   .journey-prev {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
   }
   .journey-next i,
   .journey-prev i {
-    font-size: 17px;
+    font-size: 15px;
   }
   .journey-item {
     padding: 0 5px;
   }
   .journey-item .year {
-    font-size: 20px;
-    margin-bottom: 16px;
+    font-size: 16px;
+    margin-bottom: 10px;
   }
   .journey-item .circle {
-    width: 140px;
-    height: 140px;
+    width: 92px;
+    height: 92px;
   }
   .journey-item h4 {
-    font-size: 16px;
-    line-height: 1.5;
-    max-width: 280px;
-    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 260px;
+    margin-top: 12px;
   }
 }
 @media (max-width: 480px) {
   .journey-section {
-    padding: 60px 0;
+    padding: 38px 0;
   }
   .journey-container {
     width: 95%;
   }
   .journey-container h1 {
-    font-size: 27px;
-    margin-bottom: 35px;
+    font-size: 24px;
+    margin-bottom: 22px;
   }
   .journey-slider-wrap {
     gap: 6px;
   }
   .journeySwiper {
-    width: calc(100% - 82px);
+    width: calc(100% - 76px);
   }
   .journey-next,
   .journey-prev {
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
   }
   .journey-next i,
   .journey-prev i {
-    font-size: 16px;
+    font-size: 14px;
   }
   .journeySwiper::before {
     top: 75px;
   }
   .journey-item .year {
-    font-size: 18px;
+    font-size: 15px;
   }
   .journey-item .circle {
-    width: 125px;
-    height: 125px;
+    width: 84px;
+    height: 84px;
   }
   .journey-item h4 {
-    font-size: 16px;
-    max-width: 250px;
+    font-size: 13.5px;
+    max-width: 240px;
   }
 }
 .industry-info-card {
@@ -1462,44 +1462,71 @@ section.capabilities-section.composite_manufacturing {
     margin-left: 0;
   }
   .values-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 12px;
   }
   .values-grid.grid_manufacturing {
-    grid-template-columns: repeat(1, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
   .values-grid.grid_facilities {
-    grid-template-columns: repeat(1, 1fr) !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
   }
   .value-card {
-    height: 430px;
+    height: 240px;
   }
   .value-content {
     left: 0;
     right: 0;
     bottom: 0;
+    padding: 12px;
   }
   .value-content h3 {
-    font-size: 22px;
+    font-size: 15px;
+    margin-bottom: 4px;
   }
   .value-content p {
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .value-card:hover .value-content {
+    top: 0;
+    bottom: 0;
+    transform: none;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .value-card:hover .value-content h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .value-card:hover .value-content p {
+    font-size: 11.5px;
+    line-height: 1.35;
+    max-height: none;
+    overflow: visible;
+    margin-top: 0;
   }
   .value-number {
-    font-size: 60px;
+    font-size: 36px;
   }
 }
 @media (max-width: 480px) {
   .value-card {
-    height: 380px;
+    height: 220px;
   }
   .value-number {
-    font-size: 48px;
+    font-size: 32px;
   }
   .value-content h3 {
-    font-size: 22px;
+    font-size: 14px;
   }
 }
 .rac-section {
@@ -1874,56 +1901,56 @@ section.directors-section.tooling_Cap {
     font-size: 16px;
   }
   .director-card {
-    max-width: 330px;
+    max-width: 100%;
     margin: 0 auto;
   }
   .director-img img {
-    height: 440px;
+    height: 185px;
     object-fit: cover;
     object-position: top center;
   }
   .director-info {
-    padding: 15px;
+    padding: 10px;
   }
   .director-info h4 {
-    font-size: 18px;
+    font-size: 13.5px;
   }
 }
 @media (max-width: 480px) {
   .directors-section {
-    padding: 50px 0;
+    padding: 40px 0;
   }
   .director-heading h1 {
-    font-size: 26px;
+    font-size: 24px;
   }
   .director-slider-wrap {
-    padding: 0 20px;
+    padding: 0 38px;
   }
   .director-next,
   .director-prev {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
   .director-info span,
   .director-next i,
   .director-prev i {
-    font-size: 16px;
+    font-size: 12px;
   }
   .director-card {
-    max-width: 295px;
+    max-width: 100%;
     margin: 0 auto;
   }
   .director-img img {
-    height: 420px;
+    height: 170px;
     object-fit: cover;
     object-position: top center;
   }
   .director-info {
-    padding: 14px;
+    padding: 8px 10px;
   }
   .director-info h4 {
-    font-size: 17px;
-    margin-bottom: 4px;
+    font-size: 13px;
+    margin-bottom: 2px;
   }
 }
 .know-hero {
@@ -2557,30 +2584,32 @@ h1.privacyhead.fadeInUp.animate {
   }
   .capability-hero .career-overlay {
     position: absolute;
-    top: 72px;
+    inset: 0;
+    top: 40px;
     bottom: auto;
-    left: 20px;
-    right: 20px;
-    inset: auto;
-    display: block;
-    padding: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
     text-align: left;
     z-index: 2;
   }
   .capability-hero .career-content {
     position: relative;
-    padding-left: 18px;
+    padding-left: 24px;
     margin: 0;
   }
   .capability-hero .career-content::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 2px;
-    bottom: 2px;
-    width: 5px;
+    top: 0;
+    bottom: 0;
+    width: 6px;
     background: #f15a29;
-    border-radius: 2px;
+    border-radius: 0;
   }
   .capability-hero .career-content h1 {
     font-size: 27px;
@@ -2601,9 +2630,10 @@ h1.privacyhead.fadeInUp.animate {
 }
 @media (max-width: 480px) {
   .capability-hero .career-overlay {
-    top: 65px;
-    left: 16px;
-    right: 16px;
+    top: 35px;
+    left: 0;
+    right: 0;
+    padding: 20px;
   }
   .capability-hero .career-content h1 {
     font-size: 24px;
@@ -2780,9 +2810,25 @@ h1.privacyhead.fadeInUp.animate {
     font-size: 16px;
   }
   .portfolio-grid {
-    grid-template-columns: 1fr;
-    max-width: 340px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 100%;
     margin: 0 auto;
+  }
+  .portfolio-card {
+    padding: 16px 12px 18px;
+  }
+  .portfolio-circle {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 12px;
+  }
+  .portfolio-card h3 {
+    font-size: 15px;
+  }
+  .portfolio-card p {
+    font-size: 12px;
+    line-height: 1.35;
   }
 }
 .journey-section .journey-container h2 {

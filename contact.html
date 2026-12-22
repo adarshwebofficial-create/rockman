@@ -19,7 +19,10 @@
 <div id="header-placeholder"></div>
 
 <section class="career-hero">
-    <img src="img/contact.png" alt="Contact Banner">
+    <picture>
+        <source media="(max-width: 767px)" srcset="img/contact-banner-mb.png">
+        <img src="img/contact.png" alt="Contact Banner">
+    </picture>
 
     <div class="career-overlay">
         <div class="career-content">
@@ -30,53 +33,146 @@
 </section>
 
 <style>
+    @media (max-width: 767px) {
+        .career-hero {
+            position: relative;
+            height: calc(100vh - 70px);
+            height: calc(100svh - 70px);
+            margin-top: 70px;
+            overflow: hidden;
+        }
+        .career-hero picture,
+        .career-hero img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
     .contact-section {
-        background: #fff;
-        padding: 80px 0 76px;
+        background: #f8f9fb;
+        padding: 76px 0 76px;
     }
     .contact-section .contact-container {
-        max-width: 1220px;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 0 28px;
         display: grid;
-        grid-template-columns: 0.85fr 1.15fr;
-        gap: 64px;
+        grid-template-columns: 0.78fr 1.22fr;
+        gap: 56px;
         align-items: start;
     }
     .contact-intro {
-        padding-top: 12px;
+        padding-top: 8px;
     }
     .contact-intro .contact-kicker {
         display: block;
-        font-size: 16px;
-        font-weight: 600;
-        color: #111;
-        margin-bottom: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #f05a22;
+        margin-bottom: 8px;
     }
     .contact-intro h1 {
-        font-size: 40px;
+        font-size: 36px;
         font-weight: 700;
-        color: #111;
-        margin: 0 0 14px;
+        color: #111827;
+        margin: 0 0 12px;
         line-height: 1.2;
     }
-    .contact-intro p {
-        color: #222;
-        line-height: 1.55;
-        max-width: 390px;
+    .contact-intro > p {
+        color: #4b5563;
+        font-size: 14.5px;
+        line-height: 1.6;
+        max-width: 380px;
+        margin: 0 0 28px;
+    }
+    .contact-channels {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+    .contact-channel-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .contact-channel-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        color: #f05a22;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .contact-channel-text span {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin-bottom: 2px;
+    }
+    .contact-channel-text a,
+    .contact-channel-text strong {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #111827;
+        text-decoration: none;
+        line-height: 1.45;
+    }
+    .contact-channel-text a:hover {
+        color: #f05a22;
+    }
+    .contact-nda-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        max-width: 380px;
+    }
+    .contact-nda-card i {
+        color: #f05a22;
+        font-size: 18px;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .contact-nda-card h4 {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 4px;
+    }
+    .contact-nda-card p {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #4b5563;
         margin: 0;
     }
     .contact-section .contact-form-box {
         background: #fff;
-        border-radius: 16px;
-        padding: 48px 44px;
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-        border: 1px solid #f0f0f0;
+        border-radius: 14px;
+        padding: 38px 36px;
+        box-shadow: 0 12px 38px rgba(15, 23, 42, 0.06);
+        border: 1px solid #eceff4;
     }
     .contact-section .contact-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 36px 44px;
+        gap: 18px 20px;
     }
     .contact-section .contact-field {
         position: relative;
@@ -84,133 +180,423 @@
     .contact-section .contact-field.full-width {
         grid-column: 1 / -1;
     }
-    .contact-section .contact-field input,
+    .contact-section .contact-field label.field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 6px;
+    }
+    .contact-section .contact-field label.field-label .req {
+        color: #f05a22;
+        margin-left: 2px;
+    }
+    .contact-section .contact-field label.field-label .opt {
+        color: #9ca3af;
+        font-weight: 400;
+        font-size: 12px;
+        margin-left: 4px;
+    }
+    .contact-section .contact-field input[type="text"],
+    .contact-section .contact-field input[type="email"],
+    .contact-section .contact-field select,
     .contact-section .contact-field textarea {
         width: 100%;
-        background: transparent;
-        border: none;
-        border-bottom: 1px solid #666;
-        border-radius: 0;
-        padding: 8px 0;
-        font-size: 15px;
-        color: #111;
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 14px;
+        color: #111827;
         outline: none;
         box-shadow: none;
-        transition: border-color .2s ease;
+        transition: border-color .2s ease, box-shadow .2s ease;
     }
     .contact-section .contact-field input::placeholder,
     .contact-section .contact-field textarea::placeholder {
-        color: #222;
+        color: #9ca3af;
         opacity: 1;
     }
     .contact-section .contact-field textarea {
-        resize: none;
-        min-height: 39px;
+        resize: vertical;
+        min-height: 86px;
         line-height: 1.5;
-        overflow: hidden;
     }
     .contact-section .contact-field input:focus,
+    .contact-section .contact-field select:focus,
     .contact-section .contact-field textarea:focus {
-        border-bottom-color: #f05a22;
+        border-color: #f05a22;
+        box-shadow: 0 0 0 3px rgba(240, 90, 34, 0.12);
+    }
+    .contact-section .contact-field .custom-select-wrap {
+        position: relative;
+        width: 100%;
+    }
+    .contact-section .contact-field .custom-select-native {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+    }
+    .contact-section .contact-field .custom-select-trigger {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        padding: 10px 36px 10px 14px;
+        font-size: 14px;
+        color: #111827;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .contact-section .contact-field .custom-select-wrap.open .custom-select-trigger,
+    .contact-section .contact-field .custom-select-trigger:focus {
+        outline: none;
+        border-color: #f05a22;
+        box-shadow: 0 0 0 3px rgba(240, 90, 34, 0.12);
+    }
+    .contact-section .contact-field .custom-select-arrow {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 12px;
+        color: #6b7280;
+        pointer-events: none;
+        transition: transform .2s ease;
+    }
+    .contact-section .contact-field .custom-select-wrap.open .custom-select-arrow {
+        transform: translateY(-50%) rotate(180deg);
+        color: #f05a22;
+    }
+    .contact-section .contact-field .custom-select-menu {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+        padding: 6px;
+        margin: 0;
+        list-style: none;
+        z-index: 50;
+        display: none;
+        max-height: 220px;
+        overflow-y: auto;
+    }
+    .contact-section .contact-field .custom-select-wrap.open .custom-select-menu {
+        display: block;
+    }
+    .contact-section .contact-field .custom-select-option {
+        padding: 9px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #1f2937;
+        cursor: pointer;
+        transition: background-color .15s ease, color .15s ease;
+    }
+    .contact-section .contact-field .custom-select-option:hover {
+        background: #f3f4f6;
+        color: #111827;
+    }
+    .contact-section .contact-field .custom-select-option.selected {
+        background: #f05a22;
+        color: #fff;
+        font-weight: 500;
+    }
+    .contact-section .contact-field .upload-box {
+        position: relative;
+        width: 100%;
+        background: #f9fafb;
+        border: 1.5px dashed #cbd5e1;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: border-color .2s ease, background-color .2s ease;
+    }
+    .contact-section .contact-field .upload-box:hover {
+        border-color: #f05a22;
+        background: #fffaf8;
+    }
+    .contact-section .contact-field .upload-circle-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        margin-bottom: 2px;
+    }
+    .contact-section .contact-field .upload-box p {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #1f2937;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .contact-section .contact-field .upload-box p span {
+        color: #f05a22;
+        text-decoration: underline;
+    }
+    .contact-section .contact-field .upload-sub {
+        font-size: 11.5px;
+        color: #6b7280;
+    }
+    .contact-section .contact-field .upload-box input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: none;
     }
     .contact-section .contact-submit-btn {
-        margin-top: 32px;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        margin-top: 22px;
         background: #f05a22;
         color: #fff;
         border: none;
-        border-radius: 50px;
-        padding: 12px 34px;
-        font-size: 15px;
-        font-weight: 500;
+        border-radius: 6px;
+        padding: 12px 26px;
+        font-size: 14.5px;
+        font-weight: 600;
         cursor: pointer;
-        transition: background .25s ease;
+        transition: color .25s ease;
         width: auto;
         height: auto;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
     }
-    .contact-section .contact-submit-btn:hover {
-        background: #123c91;
+    .contact-section .contact-submit-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #0a2463;
+        transform: translateX(-101%);
+        transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: -1;
     }
-    .offices-banner {
-        background: #f05a22;
-        padding: 22px 20px;
-        text-align: center;
+    .contact-section .contact-submit-btn:hover::before {
+        transform: translateX(0);
     }
-    .offices-banner h1 {
-        margin: 0;
-        font-size: 24px;
-        font-weight: 700;
-        color: #fff;
+    .contact-trust-note {
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .contact-trust-note i {
+        color: #16a34a;
+        font-size: 14px;
     }
     .offices-section {
-        background: #fff;
-        padding: 56px 0 72px;
+        background: #f8f9fb;
+        padding: 16px 0 84px;
     }
     .offices-container {
-        max-width: 1220px;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 0 28px;
+    }
+    .offices-head {
+        margin-bottom: 30px;
+    }
+    .offices-kicker {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #f05a22;
+        margin-bottom: 6px;
+    }
+    .offices-head h2 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.2;
     }
     .offices-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 28px;
+        gap: 24px;
     }
     .office-card {
-        background: #ebebeb;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-top: 3px solid #94a3b8;
         border-radius: 12px;
-        padding: 32px 28px;
+        padding: 26px 26px 22px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .office-card.accent-orange {
+        border-top-color: #f05a22;
+    }
+    .office-card.accent-navy {
+        border-top-color: #0a2463;
+    }
+    .office-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        background: #f1f5f9;
+        color: #334155;
+        margin-bottom: 14px;
+    }
+    .office-card.accent-orange .office-badge {
+        background: #fff3ee;
+        color: #f05a22;
     }
     .office-card h3 {
-        font-size: 16px;
+        font-size: 18px;
         font-weight: 700;
-        color: #111;
-        margin: 0 0 12px;
+        color: #111827;
+        margin: 0 0 4px;
     }
-    .office-card p {
-        font-size: 15px !important;
-        color: #222;
+    .office-org {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #1f2937;
+        margin: 0 0 8px;
+    }
+    .office-addr {
+        font-size: 13.5px !important;
+        color: #6b7280;
         line-height: 1.55;
-        margin: 0 0 20px;
+        margin: 0;
+    }
+    .office-divider {
+        border: 0;
+        border-top: 1px solid #f1f5f9;
+        margin: 18px 0 14px;
+    }
+    .office-meta-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
     }
     .office-card .office-meta {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        font-size: 14px;
+        font-size: 16px !important;
         font-weight: 500;
-        color: #111;
+        color: #374151;
         text-decoration: none;
+    }
+    .office-card .office-meta i {
+        color: #9ca3af;
+        font-size: 16px;
+    }
+    .office-card .office-meta:hover {
+        color: #f05a22;
+    }
+    .office-directions {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #f05a22;
+        text-decoration: none;
+        padding-top: 14px;
+        margin-top: 16px;
+        border-top: 1px solid #f1f5f9;
+    }
+    .office-directions:hover {
+        color: #0a2463;
     }
     @media (max-width: 991px) {
         .contact-section .contact-container {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 36px;
         }
+        .contact-intro,
+        .contact-section .contact-form-box {
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
         .offices-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
     @media (max-width: 640px) {
+        html,
+        body {
+            overflow-x: hidden;
+        }
         .contact-section {
-            padding: 55px 0;
+            padding: 45px 0;
+            overflow-x: hidden;
         }
         .contact-section .contact-container,
         .offices-container {
-            padding: 0 20px;
+            padding: 0 16px;
+            box-sizing: border-box;
         }
         .contact-intro h1 {
-            font-size: 32px;
+            font-size: 30px;
+        }
+        .contact-nda-card {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
         }
         .contact-section .contact-form-box {
-            padding: 32px 22px;
+            padding: 26px 18px;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
         }
         .contact-section .contact-grid {
-            grid-template-columns: 1fr;
-            gap: 24px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+        }
+        .contact-section .contact-field {
+            min-width: 0;
+        }
+        .contact-section .contact-field .upload-box {
+            padding: 16px 14px;
+            box-sizing: border-box;
+        }
+        .contact-section .contact-field .upload-box p {
+            white-space: normal;
         }
         .contact-section .contact-submit-btn {
             width: 100%;
@@ -222,9 +608,42 @@
     <div class="contact-container">
         <!-- LEFT INTRO -->
         <div class="contact-intro">
-            <span class="contact-kicker">Get in Touch</span>
+            <span class="contact-kicker">Direct Channels</span>
             <h1>Let&rsquo;s Connect</h1>
-            <p>Have a question, a project idea or need more information? Fill in the details and we&rsquo;ll get back to you soon.</p>
+            <p>Have a technical requirement, an RFQ, or a partnership inquiry? Share your project details and our engineering and sales team will connect you with the right specialist.</p>
+
+            <div class="contact-channels">
+                <div class="contact-channel-item">
+                    <div class="contact-channel-icon"><i class="bi bi-envelope" aria-hidden="true"></i></div>
+                    <div class="contact-channel-text">
+                        <span>Primary Email</span>
+                        <a href="mailto:info@rockmanac.com">info@rockmanac.com</a>
+                    </div>
+                </div>
+                <div class="contact-channel-item">
+                    <div class="contact-channel-icon"><i class="bi bi-telephone" aria-hidden="true"></i></div>
+                    <div class="contact-channel-text">
+                        <span>Factory HQ Phone</span>
+                        <a href="tel:+919913755855">+91 99137 55855</a>
+                        <a href="tel:+912612998878">+91 261 299 8878</a>
+                    </div>
+                </div>
+                <div class="contact-channel-item">
+                    <div class="contact-channel-icon"><i class="bi bi-clock" aria-hidden="true"></i></div>
+                    <div class="contact-channel-text">
+                        <span>Business Hours</span>
+                        <strong>Mon &ndash; Sat, 9:00 AM &ndash; 6:00 PM IST</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-nda-card">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <div>
+                    <h4>Strict Confidentiality &amp; NDA</h4>
+                    <p>Mutual NDA available upon request. All shared drawings, CAD files, and specifications remain strictly confidential.</p>
+                </div>
+            </div>
         </div>
 
         <!-- RIGHT FORM CARD -->
@@ -232,85 +651,159 @@
             <form data-form-type="Contact">
                 <div class="contact-grid">
                     <div class="contact-field">
-                        <input type="text" name="name" placeholder="Your Name" required>
+                        <label class="field-label" for="contactName">Your Name <span class="req">*</span></label>
+                        <input id="contactName" type="text" name="name" placeholder="e.g., Arjun Mehta" required>
                     </div>
 
                     <div class="contact-field">
-                        <input type="text" name="phone" placeholder="Phone Number" required>
+                        <label class="field-label" for="contactEmail">Work Email <span class="req">*</span></label>
+                        <input id="contactEmail" type="email" name="email" placeholder="name@company.com" required>
                     </div>
 
                     <div class="contact-field">
-                        <input type="email" name="email" placeholder="Email Address" required>
+                        <label class="field-label" for="contactPhone">Phone Number <span class="req">*</span></label>
+                        <input id="contactPhone" type="text" name="phone" placeholder="+91 98765 43210" required>
                     </div>
 
                     <div class="contact-field">
-                        <input type="text" name="designation" placeholder="Designation">
+                        <label class="field-label" for="contactCompany">Company / Organization <span class="req">*</span></label>
+                        <input id="contactCompany" type="text" name="firmName" placeholder="e.g., Apex Mobility Systems" required>
+                    </div>
+
+                    <div class="contact-field">
+                        <label class="field-label" for="contactCountry">Country / Region <span class="req">*</span></label>
+                        <input id="contactCountry" type="text" name="country" placeholder="e.g., India, United Kingdom, Germany" required>
+                    </div>
+
+                    <div class="contact-field">
+                        <label class="field-label">Inquiry Type <span class="req">*</span></label>
+                        <select name="inquiryType" required>
+                            <option value="">Select Inquiry Type</option>
+                            <option value="RFQ / Quote Request">RFQ / Quote Request</option>
+                            <option value="Technical Consultation">Technical Consultation</option>
+                            <option value="Partnership / OEM">Partnership / OEM</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="contact-field">
+                        <label class="field-label">Industry Sector <span class="req">*</span></label>
+                        <select name="industrySector" required>
+                            <option value="">Select Industry Sector</option>
+                            <option value="Aerospace & Space-Tech">Aerospace &amp; Space-Tech</option>
+                            <option value="Motorsports & Automotive">Motorsports &amp; Automotive</option>
+                            <option value="Mass Transport">Mass Transport</option>
+                            <option value="Medical">Medical</option>
+                            <option value="Renewable Energy">Renewable Energy</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="contact-field">
+                        <label class="field-label">Target Timeline <span class="opt">(Optional)</span></label>
+                        <select name="timeline">
+                            <option value="">Select Target Timeline</option>
+                            <option value="Immediate (1-3 Months)">Immediate (1&ndash;3 Months)</option>
+                            <option value="Medium Term (3-6 Months)">Medium Term (3&ndash;6 Months)</option>
+                            <option value="Long Term (6+ Months)">Long Term (6+ Months)</option>
+                            <option value="Exploratory">Exploratory</option>
+                        </select>
                     </div>
 
                     <div class="contact-field full-width">
-                        <input type="text" name="firmName" placeholder="Firm's Name">
+                        <label class="field-label">Attach Project Brief / RFQ <span class="opt">(Optional)</span></label>
+                        <div class="upload-box">
+                            <span class="upload-circle-icon"><i class="bi bi-upload" aria-hidden="true"></i></span>
+                            <p>Drag &amp; drop your file here or <span>click to browse</span></p>
+                            <span class="upload-sub">PDF, DOCX, STEP, IGES, ZIP up to 10MB</span>
+                            <input type="file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx,.step,.stp,.iges,.igs,.zip">
+                        </div>
                     </div>
 
                     <div class="contact-field full-width">
-                        <textarea name="message" rows="1" placeholder="Message" required></textarea>
+                        <label class="field-label" for="contactMessage">Project Details / Message <span class="req">*</span></label>
+                        <textarea id="contactMessage" name="message" rows="3" placeholder="Briefly describe your part requirements, target volumes, or technical specifications..." required></textarea>
                     </div>
                 </div>
 
                 <button type="submit" class="contact-submit-btn">
-                    Send Message
+                    Send Inquiry <i class="bi bi-chevron-right" aria-hidden="true"></i>
                 </button>
+                <p class="contact-trust-note"><i class="bi bi-check2" aria-hidden="true"></i> Our engineering &amp; sales team typically responds within 1&ndash;2 business days &bull; NDA available upon request.</p>
             </form>
         </div>
     </div>
 </section>
 
-<!-- OUR OFFICES BANNER -->
-<section class="offices-banner">
-    <h1>Our Offices</h1>
-</section>
-
 <!-- OUR OFFICES CARDS -->
 <section class="offices-section">
     <div class="offices-container">
+        <div class="offices-head">
+            <span class="offices-kicker">Global Presence</span>
+            <h2>Our Offices</h2>
+        </div>
+
         <div class="offices-grid">
-            <div class="office-card fadeInUp">
+            <div class="office-card accent-orange fadeInUp">
                 <div>
-                    <h3>Factory HQ</h3>
-                    <p>
-                        Rockman Advanced Composites Pvt Ltd<br>
-                        184,185 &amp; 194,195, SurSEZ, GIDC Sachin,<br>
+                    <span class="office-badge">Manufacturing &amp; R&amp;D</span>
+                    <h3>India Facility</h3>
+                    <div class="office-org">Rockman Advanced Composites Pvt. Ltd.</div>
+                    <p class="office-addr">
+                        184, 185 &amp; 194, 195, SurSEZ, GIDC Sachin,<br>
                         Surat, Gujarat, India &ndash; 394230
                     </p>
+                    <hr class="office-divider">
+                    <div class="office-meta-list">
+                        <a href="tel:+919913755855" class="office-meta">
+                            <i class="bi bi-telephone" aria-hidden="true"></i> +91 99137 55855
+                        </a>
+                        <a href="tel:+912612998878" class="office-meta">
+                            <i class="bi bi-telephone" aria-hidden="true"></i> +91 261 299 8878
+                        </a>
+                        <a href="mailto:info@rockmanac.com" class="office-meta">
+                            <i class="bi bi-envelope" aria-hidden="true"></i> info@rockmanac.com
+                        </a>
+                    </div>
                 </div>
-                <a href="tel:+919913755855" class="office-meta">
-                    <i class="bi bi-telephone-fill"></i> +91-9913755855, 0261 2998878
+                <a href="https://www.google.com/maps/search/?api=1&query=Rockman+Advanced+Composites+SurSEZ+GIDC+Sachin+Surat+394230" target="_blank" rel="noopener noreferrer" class="office-directions">
+                    Get Directions <i class="bi bi-chevron-right" aria-hidden="true"></i>
                 </a>
             </div>
 
-            <div class="office-card fadeInUp">
+            <div class="office-card accent-navy fadeInUp">
                 <div>
-                    <h3>UK Office</h3>
-                    <p>
-                        Project 12 Limited,<br>
-                        Thorpe Lane, Banbury, Oxon, OX16 4UT
+                    <span class="office-badge">UK Operations &amp; Engineering Partner</span>
+                    <h3>UK Facility</h3>
+                    <div class="office-org">Project 12 Limited</div>
+                    <p class="office-addr">
+                        Thorpe Lane, Banbury, Oxon,<br>
+                        OX16 4UT, United Kingdom
                     </p>
+                    <hr class="office-divider">
+                    <div class="office-meta-list">
+                        <a href="https://www.project-12.co.uk" target="_blank" rel="noopener noreferrer" class="office-meta">
+                            <i class="bi bi-globe" aria-hidden="true"></i> www.project-12.co.uk
+                        </a>
+                    </div>
                 </div>
-                <a href="https://www.project-12.co.uk" target="_blank" rel="noopener noreferrer" class="office-meta">
-                    <i class="bi bi-globe"></i> www.project-12.co.uk
+                <a href="https://www.google.com/maps/search/?api=1&query=Project+12+Limited+Thorpe+Lane+Banbury+OX16+4UT+UK" target="_blank" rel="noopener noreferrer" class="office-directions">
+                    Get Directions <i class="bi bi-chevron-right" aria-hidden="true"></i>
                 </a>
             </div>
 
             <div class="office-card fadeInUp">
                 <div>
+                    <span class="office-badge">Corporate Office</span>
                     <h3>Registered Office</h3>
-                    <p>
-                        Plot No. 04, Khasra No. 382,<br>
-                        Village Sultanpur, MG Road,<br>
-                        New Delhi 110030
+                    <div class="office-org">Rockman Advanced Composites Pvt. Ltd.</div>
+                    <p class="office-addr">
+                        Plot No. 04, Khasra No. 382, Village Sultanpur,<br>
+                        MG Road, New Delhi &ndash; 110030, India
                     </p>
                 </div>
-                <a href="mailto:info@rockmanac.com" class="office-meta">
-                    <i class="bi bi-envelope-fill"></i> info@rockmanac.com
+                <a href="https://www.google.com/maps/search/?api=1&query=Plot+No+04+Khasra+No+382+Village+Sultanpur+MG+Road+New+Delhi+110030" target="_blank" rel="noopener noreferrer" class="office-directions">
+                    Get Directions <i class="bi bi-chevron-right" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
@@ -323,6 +816,98 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script src="js/includes.js"></script>
     <script src="js/forms.js"></script>
+    <script>
+        (function () {
+            const contactForm = document.querySelector('.contact-section form');
+            if (!contactForm) return;
+
+            const selects = contactForm.querySelectorAll('select');
+            const wrappers = [];
+
+            selects.forEach(function (select) {
+                const wrap = document.createElement('div');
+                wrap.className = 'custom-select-wrap';
+                select.parentNode.insertBefore(wrap, select);
+                wrap.appendChild(select);
+                select.classList.add('custom-select-native');
+                select.tabIndex = -1;
+
+                const trigger = document.createElement('button');
+                trigger.type = 'button';
+                trigger.className = 'custom-select-trigger';
+                trigger.setAttribute('aria-haspopup', 'listbox');
+                trigger.setAttribute('aria-expanded', 'false');
+
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = select.options[select.selectedIndex]?.text || '';
+                trigger.appendChild(labelSpan);
+
+                const arrow = document.createElement('i');
+                arrow.className = 'bi bi-chevron-down custom-select-arrow';
+                trigger.appendChild(arrow);
+
+                const menu = document.createElement('ul');
+                menu.className = 'custom-select-menu';
+                menu.setAttribute('role', 'listbox');
+
+                function syncFromSelect() {
+                    const selectedIdx = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+                    labelSpan.textContent = select.options[selectedIdx]?.text || '';
+                    menu.querySelectorAll('.custom-select-option').forEach(function (li, idx) {
+                        li.classList.toggle('selected', idx === selectedIdx);
+                    });
+                }
+
+                Array.from(select.options).forEach(function (opt, idx) {
+                    const li = document.createElement('li');
+                    li.className = 'custom-select-option';
+                    li.textContent = opt.text;
+                    li.setAttribute('role', 'option');
+                    if (idx === select.selectedIndex) li.classList.add('selected');
+
+                    li.addEventListener('click', function () {
+                        select.selectedIndex = idx;
+                        select.dispatchEvent(new Event('change', { bubbles: true }));
+                        syncFromSelect();
+                        wrap.classList.remove('open');
+                        trigger.setAttribute('aria-expanded', 'false');
+                    });
+
+                    menu.appendChild(li);
+                });
+
+                trigger.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const willOpen = !wrap.classList.contains('open');
+                    wrappers.forEach(function (w) {
+                        w.wrap.classList.remove('open');
+                        w.trigger.setAttribute('aria-expanded', 'false');
+                    });
+                    if (willOpen) {
+                        wrap.classList.add('open');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                wrap.appendChild(trigger);
+                wrap.appendChild(menu);
+                wrappers.push({ wrap: wrap, trigger: trigger, sync: syncFromSelect });
+            });
+
+            document.addEventListener('click', function () {
+                wrappers.forEach(function (w) {
+                    w.wrap.classList.remove('open');
+                    w.trigger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            contactForm.addEventListener('reset', function () {
+                setTimeout(function () {
+                    wrappers.forEach(function (w) { w.sync(); });
+                }, 0);
+            });
+        })();
+    </script>
 </body>
 
 </html>

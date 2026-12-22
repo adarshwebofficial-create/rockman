@@ -36,7 +36,33 @@
 
     @media (max-width: 600px) {
       .blog-cards-wrap {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .blog-card img {
+        height: 115px;
+      }
+
+      .blog-card-body {
+        padding: 10px;
+      }
+
+      .blog-card h1 {
+        font-size: 13.5px;
+        line-height: 1.35;
+        margin-bottom: 6px;
+      }
+
+      .blog-card .excerpt {
+        font-size: 12px;
+        line-height: 1.4;
+        -webkit-line-clamp: 3;
+        margin-bottom: 8px;
+      }
+
+      .blog-card .read-more {
+        font-size: 12px;
       }
     }
 
@@ -165,6 +191,24 @@
       color: #888;
       user-select: none;
     }
+
+    .blog-category-section {
+      padding-top: 36px;
+    }
+
+    .blog-category-heading {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0 0 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f05a22;
+      display: inline-block;
+    }
+
+    .blog-category-section .blog-cards-wrap {
+      padding: 0 0 30px;
+    }
   </style>
 </head>
 
@@ -188,8 +232,21 @@
         <div class="hero_container">
             <h1 class="privacyhead fadeInUp">Blog</h1>
 
-      <div id="blog-posts" class="blog-cards-wrap"></div>
-      <div id="blog-pagination" class="blog-pagination"></div>
+      <div id="news-section" class="blog-category-section">
+        <h2 class="blog-category-heading">News</h2>
+        <div id="news-posts" class="blog-cards-wrap"></div>
+      </div>
+
+      <div id="certificates-section" class="blog-category-section">
+        <h2 class="blog-category-heading">Certificates</h2>
+        <div id="certificates-posts" class="blog-cards-wrap"></div>
+      </div>
+
+      <div id="blogs-section" class="blog-category-section">
+        <h2 class="blog-category-heading">Blogs</h2>
+        <div id="blog-posts" class="blog-cards-wrap"></div>
+        <div id="blog-pagination" class="blog-pagination"></div>
+      </div>
     </div>
   </section>
 
@@ -197,16 +254,23 @@
   <div id="footer-placeholder"></div>
 
 <script>
+  const API_BASE = 'https://rockmanac.com/wp-json/wp/v2';
+  const newsSection = document.getElementById('news-section');
+  const newsContainer = document.getElementById('news-posts');
+  const certSection = document.getElementById('certificates-section');
+  const certContainer = document.getElementById('certificates-posts');
   const container = document.getElementById('blog-posts');
   const paginationEl = document.getElementById('blog-pagination');
 
-  const POSTS_PER_PAGE = 10;
+  const POSTS_PER_PAGE = 8;
 
   let currentPage = 1;
   let totalPages = 1;
+  let excludeCategoryIds = [];
 
-  container.innerHTML =
-    '<div class="blog-loading">Loading latest posts...</div>';
+  newsContainer.innerHTML = '<div class="blog-loading">Loading news...</div>';
+  certContainer.innerHTML = '<div class="blog-loading">Loading certificates...</div>';
+  container.innerHTML = '<div class="blog-loading">Loading latest blogs...</div>';
 
   function cleanExcerpt(rawHtml) {
     let text = rawHtml || '';
@@ -247,14 +311,34 @@
     return div.textContent || div.innerText || '';
   }
 
-  async function fetchPosts(page = 1) {
-    const url =
-      `https://rockmanac.com/wp-json/wp/v2/posts?per_page=8&page=2&_embed&orderby=date&order=desc` +
-      `?per_page=${POSTS_PER_PAGE}` +
-      `&_embed` +
-      `&orderby=date` +
-      `&order=desc` +
-      `&page=${page}`;
+  async function fetchCategoryId(slug) {
+    const response = await fetch(`${API_BASE}/categories?slug=${encodeURIComponent(slug)}`, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
+    });
+    if (!response.ok) return null;
+    const cats = await response.json();
+    return cats && cats.length ? cats[0].id : null;
+  }
+
+  async function fetchPosts(page = 1, options = {}) {
+    const params = new URLSearchParams({
+      per_page: String(options.perPage || POSTS_PER_PAGE),
+      _embed: '',
+      orderby: 'date',
+      order: 'desc',
+      page: String(page)
+    });
+
+    if (options.categoryId) {
+      params.set('categories', String(options.categoryId));
+    }
+    if (options.excludeIds && options.excludeIds.length) {
+      params.set('categories_exclude', options.excludeIds.join(','));
+    }
+
+    const url = `${API_BASE}/posts?${params.toString()}`;
 
     const response = await fetch(url, {
       method: 'GET',
@@ -270,10 +354,79 @@
       );
     }
 
-    totalPages =
-      parseInt(response.headers.get('X-WP-TotalPages'), 10) || 1;
+    if (options.updateTotalPages) {
+      totalPages =
+        parseInt(response.headers.get('X-WP-TotalPages'), 10) || 1;
+    }
 
     return await response.json();
+  }
+
+  function buildBlogCard(post) {
+    const media =
+      post._embedded?.['wp:featuredmedia']?.[0];
+
+    const imageUrl =
+      media?.source_url ||
+      'https://via.placeholder.com/400x225?text=No+Image';
+
+    const imageAlt =
+      media?.alt_text ||
+      decodeHTML(post.title?.rendered) ||
+      'Blog post';
+
+    const title =
+      decodeHTML(post.title?.rendered);
+
+    const excerpt =
+      cleanExcerpt(post.excerpt?.rendered);
+
+    const card = document.createElement('article');
+    card.className = 'blog-card';
+
+    const img = document.createElement('img');
+    img.src = imageUrl;
+    img.alt = imageAlt;
+    img.loading = 'lazy';
+
+    const body = document.createElement('div');
+    body.className = 'blog-card-body';
+
+    const heading = document.createElement('h1');
+    heading.textContent = title;
+
+    const excerptEl = document.createElement('div');
+    excerptEl.className = 'excerpt';
+    excerptEl.textContent = excerpt;
+
+    const link = document.createElement('a');
+    link.className = 'read-more';
+    link.href = post.link;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.innerHTML = 'Read more <i class="bi bi-chevron-right"></i>';
+
+    body.appendChild(heading);
+    body.appendChild(excerptEl);
+    body.appendChild(link);
+
+    card.appendChild(img);
+    card.appendChild(body);
+
+    return card;
+  }
+
+  function renderCategoryPosts(targetEl, sectionEl, posts) {
+    targetEl.innerHTML = '';
+
+    if (!posts.length) {
+      if (sectionEl) sectionEl.style.display = 'none';
+      return;
+    }
+
+    posts.forEach(post => {
+      targetEl.appendChild(buildBlogCard(post));
+    });
   }
 
   function renderPosts(posts) {
@@ -286,57 +439,7 @@
     }
 
     posts.forEach(post => {
-      const media =
-        post._embedded?.['wp:featuredmedia']?.[0];
-
-      const imageUrl =
-        media?.source_url ||
-        'https://via.placeholder.com/400x225?text=No+Image';
-
-      const imageAlt =
-        media?.alt_text ||
-        decodeHTML(post.title?.rendered) ||
-        'Blog post';
-
-      const title =
-        decodeHTML(post.title?.rendered);
-
-      const excerpt =
-        cleanExcerpt(post.excerpt?.rendered);
-
-      const card = document.createElement('article');
-      card.className = 'blog-card';
-
-      const img = document.createElement('img');
-      img.src = imageUrl;
-      img.alt = imageAlt;
-      img.loading = 'lazy';
-
-      const body = document.createElement('div');
-      body.className = 'blog-card-body';
-
-      const heading = document.createElement('h1');
-      heading.textContent = title;
-
-      const excerptEl = document.createElement('div');
-      excerptEl.className = 'excerpt';
-      excerptEl.textContent = excerpt;
-
-      const link = document.createElement('a');
-      link.className = 'read-more';
-      link.href = post.link;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Read more →';
-
-      body.appendChild(heading);
-      body.appendChild(excerptEl);
-      body.appendChild(link);
-
-      card.appendChild(img);
-      card.appendChild(body);
-
-      container.appendChild(card);
+      container.appendChild(buildBlogCard(post));
     });
 
     renderPagination();
@@ -350,7 +453,7 @@
 
     const btn = document.createElement('button');
 
-    btn.textContent = label;
+    btn.innerHTML = label;
 
     if (active) {
       btn.classList.add('active');
@@ -375,7 +478,7 @@
     }
 
     paginationEl.appendChild(
-      makeButton('‹ Prev', currentPage - 1, {
+      makeButton('<i class="bi bi-chevron-left"></i> Prev', currentPage - 1, {
         disabled: currentPage === 1
       })
     );
@@ -427,27 +530,32 @@
       });
 
     paginationEl.appendChild(
-      makeButton('Next ›', currentPage + 1, {
+      makeButton('Next <i class="bi bi-chevron-right"></i>', currentPage + 1, {
         disabled: currentPage === totalPages
       })
     );
   }
 
-  async function loadPage(page) {
+  async function loadPage(page, shouldScroll = true) {
     try {
       container.innerHTML =
-        '<div class="blog-loading">Loading posts...</div>';
+        '<div class="blog-loading">Loading latest blogs...</div>';
 
-      const posts = await fetchPosts(page);
+      const posts = await fetchPosts(page, {
+        excludeIds: excludeCategoryIds,
+        updateTotalPages: true
+      });
 
       currentPage = page;
 
       renderPosts(posts);
 
-      container.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+      if (shouldScroll) {
+        document.getElementById('blogs-section').scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
 
     } catch (error) {
       console.error('Blog fetch error:', error);
@@ -459,8 +567,41 @@
     }
   }
 
+  async function initBlogPage() {
+    try {
+      const [newsId, certId] = await Promise.all([
+        fetchCategoryId('news'),
+        fetchCategoryId('certificates')
+      ]);
+
+      excludeCategoryIds = [newsId, certId].filter(Boolean);
+
+      const newsPromise = newsId
+        ? fetchPosts(1, { categoryId: newsId, perPage: 12 })
+        : Promise.resolve([]);
+
+      const certPromise = certId
+        ? fetchPosts(1, { categoryId: certId, perPage: 12 })
+        : Promise.resolve([]);
+
+      const [newsPosts, certPosts] = await Promise.all([
+        newsPromise.catch(() => []),
+        certPromise.catch(() => [])
+      ]);
+
+      renderCategoryPosts(newsContainer, newsSection, newsPosts);
+      renderCategoryPosts(certContainer, certSection, certPosts);
+    } catch (error) {
+      console.error('Category fetch error:', error);
+      if (newsSection) newsSection.style.display = 'none';
+      if (certSection) certSection.style.display = 'none';
+    }
+
+    await loadPage(1, false);
+  }
+
   // Initial load
-  loadPage(1);
+  initBlogPage();
 </script>
 
 

@@ -24,6 +24,7 @@
     z-index: 0;
 }
 
+
 /* Card sits in flex flow — no absolute top values needed */
 .intro-card {
     position: relative;
@@ -612,12 +613,17 @@ section.features.bike {
     }
 
     .applications {
-        padding: 50px 25px;
+        padding: 32px 20px;
+    }
+
+    .applications .sec-head.pb-30 {
+        padding-bottom: 14px !important;
     }
 
     .application-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        margin: 0;
+        gap: 16px;
     }
 
     .app-card img {
@@ -840,30 +846,89 @@ section.features.bike {
 
     /* Applications */
     .applications {
-        padding: 40px 15px;
+        padding: 28px 15px;
+    }
+
+    .applications .sec-head {
+        text-align: left !important;
+        padding: 0 0 14px 0 !important;
+    }
+
+    .applications .sec-head h1 {
+        text-align: left !important;
+        padding-right: 0 !important;
+    }
+
+    .applications .sec-head.pb-30 {
+        padding-bottom: 14px !important;
     }
 
     .application-grid {
-        margin-top: 25px;
-        gap: 18px;
+        grid-template-columns: 1fr;
+        margin-top: 0;
+        gap: 12px;
+    }
+
+    .app-card {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: stretch;
+        gap: 0;
+        height: auto;
+        min-height: 135px;
+        background: #dcdcdc;
+        border-radius: 10px;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .app-card:nth-child(even) {
+        flex-direction: row;
+    }
+
+    .app-card::after {
+        display: none;
     }
 
     .app-card img {
-        height: 260px;
+        width: 44%;
+        height: auto;
+        min-height: 135px;
+        align-self: stretch;
+        object-fit: cover;
+        border-radius: 0;
+        flex-shrink: 0;
     }
 
     .overlay {
-        padding: 18px;
+        position: static;
+        width: 56%;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: left;
+        color: #111111;
+    }
+
+    .app-card:nth-child(even) .overlay {
+        padding: 12px 14px;
     }
 
     .overlay h3 {
-        font-size: 18px;
-        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 5px;
+        text-align: left;
+        color: #111111;
     }
 
     .overlay p {
-        font-size: 16px;
-        line-height: 1.5;
+        font-size: 11.5px;
+        line-height: 1.35;
+        text-align: left;
+        color: #222222;
     }
 
     /* Gallery */
@@ -930,16 +995,18 @@ section.features.bike {
     }
 
     .app-card img {
-        height: 300px;
+        width: 44%;
+        height: auto;
+        min-height: 135px;
     }
 
     .overlay h3 {
-        font-size: 18px;
-        margin-bottom: 6px;
+        font-size: 14px;
+        margin-bottom: 4px;
     }
 
     .overlay p {
-        font-size: 16px;
+        font-size: 12px;
     }
 
     .gallery-slide img {
@@ -1337,5 +1404,122 @@ section.features.cap {
         top: 20% !important;
         width: 170% !important;
         height: 85% !important;
+    }
+}
+
+/* INDUSTRIES SERVED — TABLET ONLY (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .intro {
+        position: relative;
+        padding: 48px 30px;
+        overflow: hidden;
+    }
+
+    .intro > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100% !important;
+        min-height: 100% !important;
+        object-fit: cover;
+        object-position: center;
+        z-index: 0;
+    }
+
+    .intro-card {
+        position: relative;
+        z-index: 1;
+        margin-top: 0;
+        background: rgba(17, 24, 39, 0.88);
+        border-radius: 10px;
+    }
+
+    section.aero_hero:not(.cap) .aero_hero-graphics .bg-image {
+        top: -4%;
+        left: -8%;
+        width: 116%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    section.aero_hero:not(.cap) .aero_plane {
+        top: 46% !important;
+        left: 50% !important;
+        width: 112% !important;
+        height: auto !important;
+        max-height: 96% !important;
+        transform: translate(-50%, -50%) !important;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    section.aero_hero--aerospace:not(.cap) .aero_plane,
+    section.aero_hero--motorsports:not(.cap) .aero_plane,
+    section.aero_hero--masstransport:not(.cap) .aero_plane,
+    section.aero_hero--medical:not(.cap) .aero_plane,
+    section.aero_hero--energy:not(.cap) .aero_plane {
+        transform: translate(-50%, -50%) !important;
+    }
+}
+
+/* CAPABILITIES — INTRO SECTION ALIGNMENT & SPACING ON MOBILE ONLY */
+@media (max-width: 767px) {
+    .capability-info {
+        padding: 45px 20px 35px;
+    }
+
+    .capability-info .sec-head {
+        text-align: left !important;
+        padding: 0 0 18px 0 !important;
+    }
+
+    .capability-info .sec-head h1 {
+        padding-right: 0;
+        text-align: left !important;
+        font-size: 26px;
+    }
+
+    .capability-info .info-container {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .capability-info .info-content {
+        text-align: left !important;
+    }
+
+    .capability-info .info-content h3 {
+        text-align: left !important;
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 14px;
+    }
+
+    .capability-info .info-content p {
+        text-align: left !important;
+    }
+}
+
+/* CAPABILITIES — INTRO SECTION CONTAINMENT ON LAPTOP / MACBOOK / DESKTOP (>= 992px) */
+@media (min-width: 992px) {
+    .capability-info .info-container {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 60px;
+    }
+
+    .capability-info .info-image-wrap,
+    .capability-info .shape-image {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .capability-info .shape-image img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
     }
 }

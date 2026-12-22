@@ -12,6 +12,79 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .csr-gallery {
+            padding: 80px 30px;
+        }
+
+        .csr-gallery .gallery-heading {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            line-height: 1.35;
+        }
+
+        .csr-collage {
+            max-width: 1380px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .csr-collage-row {
+            display: grid;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .csr-collage-row--top {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* Proportional widths (9:16, 9:16, 3:4 -> 3:3:4) so all 3 portrait images share the exact same height with zero cropping */
+        .csr-collage-row--bottom {
+            grid-template-columns: 3fr 3fr 4fr;
+        }
+
+        .csr-collage-item {
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+        }
+
+        .csr-collage-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .csr-collage-item:hover img {
+            transform: scale(1.03);
+        }
+
+        @media (max-width: 767px) {
+            .csr-gallery {
+                padding: 50px 16px;
+            }
+
+            .csr-gallery .gallery-heading {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+
+            .csr-collage,
+            .csr-collage-row {
+                gap: 16px;
+            }
+
+            .csr-collage-row--top,
+            .csr-collage-row--bottom {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
     </head>
 <body>
     <!-- HEADER -->
@@ -144,32 +217,27 @@
         healthcare and development
     </div>
 
-    <div class="gallery-grid">
-
-        <div class="gallery-left">
-
-            <div class="gallery-large fadeInUp">
-                <img src="img/csr_gl1.png" alt="">
+    <div class="csr-collage">
+        <div class="csr-collage-row csr-collage-row--top">
+            <div class="csr-collage-item fadeInUp">
+                <img src="img/capabilities/design_cad/Moments/2.png" alt="CSR Blood Donation Camp">
             </div>
-
-            <div class="gallery-bottom">
-
-                <!-- <div class="gallery-small fadeInUp">
-                    <img src="img/csr_gl2.png" alt="">
-                </div> -->
-
-                <div class="gallery-small fadeInUp">
-                    <img src="img/csr_gl3.png" alt="">
-                </div>
-
+            <div class="csr-collage-item fadeInUp">
+                <img src="img/capabilities/design_cad/Moments/5.png" alt="CSR Mobility Support Initiative">
             </div>
-
         </div>
 
-        <div class="gallery-right fadeInUp">
-            <img src="img/csr_gl4.png" alt="">
+        <div class="csr-collage-row csr-collage-row--bottom">
+            <div class="csr-collage-item fadeInUp">
+                <img src="img/csr/csr-1.jpeg" alt="CSR Inauguration Ceremony">
+            </div>
+            <div class="csr-collage-item fadeInUp">
+                <img src="img/csr/csr-2.jpeg" alt="CSR Groundbreaking Ceremony">
+            </div>
+            <div class="csr-collage-item fadeInUp">
+                <img src="img/csr/csr-3.jpeg" alt="CSR Community Event">
+            </div>
         </div>
-
     </div>
 
 </section>

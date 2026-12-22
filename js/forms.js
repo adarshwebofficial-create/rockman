@@ -63,15 +63,26 @@
                 const payload = { formType: formType };
                 const fields = form.querySelectorAll("input[name], select[name], textarea[name]");
                 fields.forEach(function (el) {
-                    if (el.type !== "file") {
-                        payload[el.name] = el.value.trim();
+                    if (el.type === "file") return;
+                    if (el.type === "radio" || el.type === "checkbox") {
+                        if (el.checked) {
+                            payload[el.name] = el.value.trim();
+                        }
+                        return;
                     }
+                    payload[el.name] = el.value.trim();
                 });
+                if (payload.noticePeriod === "Other" && payload.noticePeriodOther) {
+                    payload.noticePeriod = payload.noticePeriodOther;
+                }
+                if (payload.department === "Other" && payload.departmentOther) {
+                    payload.department = payload.departmentOther;
+                }
 
                 if (fileInput && fileInput.files && fileInput.files[0]) {
                     const file = fileInput.files[0];
                     if (file.size > MAX_FILE_BYTES) {
-                        setStatus(statusEl, "Resume file size must be 10MB or less.", true);
+                        setStatus(statusEl, "Attachment file size must be 10MB or less.", true);
                         return;
                     }
                     try {
@@ -79,7 +90,7 @@
                         payload.resumeName = file.name;
                         payload.resumeType = file.type || "application/octet-stream";
                     } catch (err) {
-                        setStatus(statusEl, "Could not read the selected resume file.", true);
+                        setStatus(statusEl, "Could not read the selected file.", true);
                         return;
                     }
                 }

@@ -18,6 +18,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        @media (max-width: 767px) {
+            .ignite-section .sec-head h1 {
+                padding-right: 0;
+            }
+        }
+    </style>
 </head>
 </head>
 
@@ -77,7 +84,7 @@
 
         <div class="culture-strip">
             <div>Equal opportunity employer</div>
-            <div>Ample Opportunities for Growth and Self-Development</div>
+            <div>Ample Opportunities for Growth and <div>Self-Development</div> </div>
             <div>Work-Life Balance</div>
         </div>
     </section>
@@ -205,7 +212,7 @@
                         <h3>Product Manager</h3>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
                     </div>
-                    <a href="#">Apply Now</a>
+                    <a href="#career">Apply Now</a>
                 </div>
 
                 <div class="opening-card reveal">
@@ -213,7 +220,7 @@
                         <h3>Product Manager</h3>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
                     </div>
-                    <a href="#">
+                    <a href="#career">
                         Apply Now
                     </a>
                 </div>
@@ -223,7 +230,7 @@
                         <h3>Product Manager</h3>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
                     </div>
-                    <a href="#">
+                    <a href="#career">
                         Apply Now
                     </a>
                 </div>
@@ -233,7 +240,7 @@
                         <h3>Product Manager</h3>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
                     </div>
-                    <a href="#">
+                    <a href="#career">
                         Apply Now
                     </a>
                 </div>
@@ -243,7 +250,7 @@
                         <h3>Product Manager</h3>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
                     </div>
-                    <a href="#">
+                    <a href="#career">
                         Apply Now
                     </a>
                 </div>
@@ -253,7 +260,7 @@
                         <h3>Product Manager</h3>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
                     </div>
-                    <a href="#">
+                    <a href="#career">
                         Apply Now
                     </a>
                 </div>
@@ -264,8 +271,9 @@
     <!-- CAREER FORM -->
     <style>
         #career.career-apply-section {
-            background: #efefef;
+            background: #f8f9fb;
             padding: 80px 0;
+            scroll-margin-top: 80px;
         }
         #career .career-container {
             max-width: 1280px;
@@ -274,8 +282,8 @@
         }
         #career .career-apply-wrap {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 64px;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 56px;
             align-items: stretch;
         }
         #career .career-form-col {
@@ -283,94 +291,210 @@
             flex-direction: column;
             justify-content: center;
         }
-        #career .career-form-col h1 {
-            font-size: 28px;
+        #career .career-kicker {
+            display: block;
+            font-size: 12px;
             font-weight: 700;
-            color: #111;
-            margin: 0 0 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #f05a22;
+            margin-bottom: 6px;
+        }
+        #career .career-form-col h1 {
+            font-size: 34px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 8px;
             text-align: left;
+            line-height: 1.2;
         }
         #career .career-sub {
-            color: #222;
-            line-height: 1.5;
-            margin: 0 0 38px;
+            color: #4b5563;
+            font-size: 14.5px;
+            line-height: 1.55;
+            margin: 0 0 28px;
             max-width: 540px;
             text-align: left;
         }
         #career .career-form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 32px 48px;
+            gap: 18px 20px;
         }
         #career .career-field {
             position: relative;
+            min-width: 0;
         }
         #career .career-field.full-width {
             grid-column: 1 / -1;
+        }
+        #career .career-field label.field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        #career .career-field label.field-label .req {
+            color: #f05a22;
+            margin-left: 2px;
         }
         #career .career-field input[type="text"],
         #career .career-field input[type="email"],
         #career .career-field select,
         #career .career-field textarea {
             width: 100%;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid #666;
-            border-radius: 0;
-            padding: 8px 0;
-            font-size: 15px;
-            color: #111;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 14px;
+            color: #111827;
             outline: none;
             box-shadow: none;
-            transition: border-color .2s ease;
+            transition: border-color .2s ease, box-shadow .2s ease;
         }
         #career .career-field input::placeholder,
         #career .career-field textarea::placeholder {
-            color: #222;
+            color: #9ca3af;
             opacity: 1;
         }
-        #career .career-field select {
-            appearance: none;
-            -webkit-appearance: none;
-            padding-right: 22px;
-            cursor: pointer;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 2px center;
-        }
         #career .career-field textarea {
-            resize: none;
-            min-height: 39px;
+            resize: vertical;
+            min-height: 78px;
             line-height: 1.5;
-            overflow: hidden;
         }
         #career .career-field input:focus,
         #career .career-field select:focus,
         #career .career-field textarea:focus {
-            border-bottom-color: #f05a22;
+            border-color: #f05a22;
+            box-shadow: 0 0 0 3px rgba(240, 90, 34, 0.12);
         }
-        #career .career-field .upload-box {
+        #career .career-field .custom-select-wrap {
             position: relative;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid #666;
-            border-radius: 0;
-            padding: 8px 0;
-            margin: 0;
+            width: 100%;
+        }
+        #career .career-field .custom-select-native {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+        }
+        #career .career-field .custom-select-trigger {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px 36px 10px 14px;
+            font-size: 14px;
+            color: #111827;
             text-align: left;
             cursor: pointer;
             display: flex;
             align-items: center;
-            min-height: 39px;
+            justify-content: space-between;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        #career .career-field .custom-select-wrap.open .custom-select-trigger,
+        #career .career-field .custom-select-trigger:focus {
+            outline: none;
+            border-color: #f05a22;
+            box-shadow: 0 0 0 3px rgba(240, 90, 34, 0.12);
+        }
+        #career .career-field .custom-select-arrow {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: #6b7280;
+            pointer-events: none;
+            transition: transform .2s ease;
+        }
+        #career .career-field .custom-select-wrap.open .custom-select-arrow {
+            transform: translateY(-50%) rotate(180deg);
+            color: #f05a22;
+        }
+        #career .career-field .custom-select-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+            padding: 6px;
+            margin: 0;
+            list-style: none;
+            z-index: 50;
+            display: none;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+        #career .career-field .custom-select-wrap.open .custom-select-menu {
+            display: block;
+        }
+        #career .career-field .custom-select-option {
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1f2937;
+            cursor: pointer;
+            transition: background-color .15s ease, color .15s ease;
+        }
+        #career .career-field .custom-select-option:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+        #career .career-field .custom-select-option.selected {
+            background: #f05a22;
+            color: #fff;
+            font-weight: 500;
+        }
+        #career .career-field .upload-box {
+            position: relative;
+            background: #ffffff;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 0;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        #career .career-field .upload-box:hover {
+            border-color: #f05a22;
+            background: #fffaf8;
         }
         #career .career-field .upload-box p {
             margin: 0;
-            font-size: 15px !important;
-            color: #222;
-            white-space: nowrap;
+            font-size: 13.5px !important;
+            font-weight: 600;
+            color: #1f2937;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
-            width: 100%;
+            white-space: nowrap;
+        }
+        #career .career-field .upload-box p i {
+            font-size: 16px;
+            color: #6b7280;
+        }
+        #career .career-field .upload-sub {
+            font-size: 12px;
+            color: #6b7280;
         }
         #career .career-field .upload-box input[type="file"] {
             position: absolute;
@@ -381,26 +505,50 @@
             height: 100%;
         }
         #career .career-submit-btn {
-            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            margin-top: 22px;
             background: #f05a22;
             color: #fff;
             border: none;
-            border-radius: 50px;
-            padding: 13px 34px;
-            font-size: 15px;
-            font-weight: 500;
+            border-radius: 6px;
+            padding: 12px 26px;
+            font-size: 14.5px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background .25s ease;
+            transition: color .25s ease;
             width: auto;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        #career .career-submit-btn:hover {
-            background: #123c91;
+        #career .career-submit-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #0a2463;
+            transform: translateX(-101%);
+            transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: -1;
+        }
+        #career .career-submit-btn:hover::before {
+            transform: translateX(0);
+        }
+        #career .career-trust-note {
+            margin: 14px 0 0;
+            font-size: 12.5px;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         #career .career-office-img {
             width: 100%;
             height: 100%;
-            min-height: 460px;
+            min-height: 520px;
+            border-radius: 12px;
             overflow: hidden;
         }
         #career .career-office-img img {
@@ -421,16 +569,400 @@
         }
         @media (max-width: 640px) {
             #career.career-apply-section {
-                padding: 55px 0;
+                padding: 50px 0;
             }
             #career .career-container {
                 padding: 0 20px;
             }
             #career .career-form-grid {
                 grid-template-columns: 1fr;
-                gap: 24px;
+                gap: 16px;
             }
             #career .career-submit-btn {
+                width: 100%;
+            }
+        }
+
+        /* Job Apply Modal */
+        .job-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 19, 32, 0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10000;
+            overflow-y: auto;
+        }
+        .job-modal-backdrop.open {
+            display: flex;
+        }
+        .job-modal-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 740px;
+            max-height: 90vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            background: #ffffff;
+            border: 1px solid #e2e4e8;
+            border-top: 4px solid #f05a22;
+            border-radius: 2px;
+            padding: 40px 40px 36px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        }
+        .job-modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            border: 1px solid #d9dde3;
+            border-radius: 2px;
+            background: #fafafa;
+            color: #111;
+            font-size: 16px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+        }
+        .job-modal-close:hover {
+            background: #f05a22;
+            border-color: #f05a22;
+            color: #fff;
+        }
+        .job-modal-dialog .career-header-block {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 26px;
+        }
+        .job-modal-dialog .career-header-block::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 3px;
+            bottom: 3px;
+            width: 4px;
+            background: #f05a22;
+        }
+        .job-modal-dialog .career-eyebrow {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f05a22;
+            margin-bottom: 4px;
+        }
+        .job-modal-dialog h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0b1320;
+            margin: 0 0 6px;
+            padding-right: 40px;
+            letter-spacing: -0.3px;
+        }
+        .job-modal-dialog .career-sub {
+            font-size: 14px;
+            color: #555e6d;
+            margin: 0;
+            line-height: 1.5;
+        }
+        .job-modal-dialog .career-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 24px;
+        }
+        .job-modal-dialog .career-field {
+            min-width: 0;
+        }
+        .job-modal-dialog .career-field.full-width {
+            grid-column: 1 / -1;
+        }
+        .job-modal-dialog .career-field label.field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: #4b5563;
+            margin-bottom: 6px;
+        }
+        .job-modal-dialog .career-field label.field-label .req {
+            color: #f05a22;
+            margin-left: 2px;
+        }
+        .job-modal-dialog .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            padding-top: 2px;
+        }
+        .job-modal-dialog .radio-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            color: #1f2937;
+            cursor: pointer;
+            margin: 0;
+        }
+        .job-modal-dialog .radio-option input[type="radio"] {
+            accent-color: #f05a22;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            margin: 0;
+        }
+        .job-modal-dialog .notice-other-input {
+            margin-top: 10px;
+            display: none;
+        }
+        .job-modal-dialog .notice-other-input.visible {
+            display: block;
+        }
+        .job-modal-dialog .career-form-grid.form-disabled .career-field:not(.surat-field) {
+            opacity: 0.45;
+            pointer-events: none;
+            filter: grayscale(1);
+            user-select: none;
+        }
+        .job-modal-dialog .career-form-grid.form-disabled .career-field:not(.surat-field) input,
+        .job-modal-dialog .career-form-grid.form-disabled .career-field:not(.surat-field) textarea,
+        .job-modal-dialog .career-form-grid.form-disabled .career-field:not(.surat-field) .upload-box {
+            background: #e5e7eb;
+        }
+        .job-modal-dialog .career-submit-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .job-modal-dialog .career-field:focus-within label.field-label {
+            color: #f05a22;
+        }
+        .job-modal-dialog .career-field input[type="text"],
+        .job-modal-dialog .career-field input[type="email"],
+        .job-modal-dialog .career-field select,
+        .job-modal-dialog .career-field textarea {
+            width: 100%;
+            background: #fafafa;
+            border: 1px solid #d9dde3;
+            border-radius: 2px;
+            padding: 11px 13px;
+            font-size: 14.5px;
+            color: #0b1320;
+            outline: none;
+            box-shadow: none;
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        .job-modal-dialog .career-field input::placeholder,
+        .job-modal-dialog .career-field textarea::placeholder {
+            color: #9ca3af;
+            opacity: 1;
+        }
+        .job-modal-dialog .career-field textarea {
+            resize: none;
+            min-height: 76px;
+            height: 76px;
+            line-height: 1.5;
+            overflow-y: auto;
+        }
+        .job-modal-dialog .career-field input:focus,
+        .job-modal-dialog .career-field textarea:focus {
+            background: #ffffff;
+            border-color: #0a2463;
+            border-bottom: 2px solid #f05a22;
+            padding-bottom: 10px;
+        }
+        .job-modal-dialog .career-field .custom-select-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .job-modal-dialog .career-field .custom-select-native {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+        }
+        .job-modal-dialog .career-field .custom-select-trigger {
+            width: 100%;
+            background: #fafafa;
+            border: 1px solid #d9dde3;
+            border-radius: 2px;
+            padding: 11px 36px 11px 13px;
+            font-size: 14.5px;
+            color: #0b1320;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        .job-modal-dialog .career-field .custom-select-wrap.open .custom-select-trigger,
+        .job-modal-dialog .career-field .custom-select-trigger:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #0a2463;
+            border-bottom: 2px solid #f05a22;
+            padding-bottom: 10px;
+        }
+        .job-modal-dialog .career-field .custom-select-arrow {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: #4b5563;
+            pointer-events: none;
+            transition: transform .2s ease;
+        }
+        .job-modal-dialog .career-field .custom-select-wrap.open .custom-select-arrow {
+            transform: translateY(-50%) rotate(180deg);
+            color: #f05a22;
+        }
+        .job-modal-dialog .career-field .custom-select-menu {
+            position: absolute;
+            top: calc(100% + 2px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid #d9dde3;
+            border-radius: 2px;
+            box-shadow: 0 14px 28px rgba(11, 19, 32, 0.12);
+            padding: 4px 0;
+            margin: 0;
+            list-style: none;
+            z-index: 50;
+            display: none;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .job-modal-dialog .career-field .custom-select-wrap.open .custom-select-menu {
+            display: block;
+        }
+        .job-modal-dialog .career-field .custom-select-option {
+            padding: 10px 14px;
+            font-size: 14.5px;
+            color: #1f2937;
+            cursor: pointer;
+            transition: background-color .15s ease, color .15s ease, padding-left .15s ease;
+        }
+        .job-modal-dialog .career-field .custom-select-option:hover {
+            background: #f3f4f6;
+            color: #0b1320;
+            padding-left: 18px;
+        }
+        .job-modal-dialog .career-field .custom-select-option.selected {
+            background: #0a2463;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        .job-modal-dialog .career-field .upload-box {
+            position: relative;
+            background: #fafafa;
+            border: 1px dashed #b8c0cc;
+            border-radius: 2px;
+            padding: 12px 14px;
+            margin: 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        .job-modal-dialog .career-field .upload-box:hover {
+            border-color: #f05a22;
+            background: #fff9f6;
+        }
+        .job-modal-dialog .career-field .upload-box p {
+            margin: 0;
+            font-size: 14px;
+            color: #374151;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+            min-width: 0;
+        }
+        .job-modal-dialog .career-field .upload-action {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #0a2463;
+            padding: 5px 11px;
+            border: 1px solid #0a2463;
+            background: transparent;
+            flex-shrink: 0;
+            pointer-events: none;
+            transition: background-color .2s ease, color .2s ease;
+        }
+        .job-modal-dialog .career-field .upload-box:hover .upload-action {
+            background: #0a2463;
+            color: #ffffff;
+        }
+        .job-modal-dialog .career-field .upload-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: none;
+        }
+        .job-modal-dialog .career-submit-btn {
+            margin-top: 26px;
+            background: #f05a22;
+            color: #ffffff;
+            border: none;
+            border-radius: 2px;
+            padding: 14px 34px;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color .25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .job-modal-dialog .career-submit-btn:hover {
+            background: #0a2463;
+        }
+        @media (max-width: 640px) {
+            .job-modal-backdrop {
+                padding: 12px;
+            }
+            .job-modal-dialog {
+                padding: 24px 16px 22px;
+            }
+            .job-modal-dialog .career-form-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+            }
+            .job-modal-dialog .career-field .upload-box {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .job-modal-dialog .career-field .upload-box p {
+                white-space: normal;
+                flex: 1 1 100%;
+            }
+            .job-modal-dialog .career-submit-btn {
                 width: 100%;
             }
         }
@@ -440,26 +972,32 @@
         <div class="career-container">
             <div class="career-apply-wrap">
                 <div class="career-form-col">
+                    <span class="career-kicker">Join Our Team</span>
                     <h1>Careers</h1>
-                    <p class="career-sub">If you're ready to embark on one of the most exciting careers in future-defining composites, share your details below</p>
+                    <p class="career-sub">If you're ready to embark on one of the most exciting careers in future-defining composites, share your details below.</p>
 
                     <form data-form-type="Career">
                         <div class="career-form-grid">
                             <div class="career-field">
-                                <input type="text" name="name" placeholder="Your Name" required>
+                                <label class="field-label" for="careerName">Your Name <span class="req">*</span></label>
+                                <input id="careerName" type="text" name="name" placeholder="Jane Doe" required>
                             </div>
                             <div class="career-field">
-                                <input type="email" name="email" placeholder="Your Email" required>
+                                <label class="field-label" for="careerEmail">Your Email <span class="req">*</span></label>
+                                <input id="careerEmail" type="email" name="email" placeholder="jane@example.com" required>
                             </div>
                             <div class="career-field">
-                                <input type="text" name="phone" placeholder="Phone Number" required>
+                                <label class="field-label" for="careerPhone">Phone Number <span class="req">*</span></label>
+                                <input id="careerPhone" type="text" name="phone" placeholder="+91 98765 43210" required>
                             </div>
                             <div class="career-field">
-                                <input type="text" name="location" placeholder="Current Location">
+                                <label class="field-label" for="careerLocation">Current Location</label>
+                                <input id="careerLocation" type="text" name="location" placeholder="City, Country">
                             </div>
                             <div class="career-field">
-                                <select name="qualification">
-                                    <option value="">Qualification</option>
+                                <label class="field-label">Qualification <span class="req">*</span></label>
+                                <select name="qualification" required>
+                                    <option value="">Select Qualification</option>
                                     <option value="Diploma">Diploma</option>
                                     <option value="Graduate">Graduate</option>
                                     <option value="Post Graduate">Post Graduate</option>
@@ -468,29 +1006,41 @@
                                 </select>
                             </div>
                             <div class="career-field">
-                                <input type="text" name="experience" placeholder="Work Experience (Years)">
+                                <label class="field-label" for="careerExperience">Work Experience (Years)</label>
+                                <input id="careerExperience" type="text" name="experience" placeholder="e.g. 3-5 Years">
                             </div>
-                            <div class="career-field">
-                                <select name="position">
-                                    <option value="">Job Opening</option>
-                                    <option value="Design Engineer">Design Engineer</option>
-                                    <option value="Production Engineer">Production Engineer</option>
-                                    <option value="Quality Engineer">Quality Engineer</option>
+                            <div class="career-field full-width">
+                                <label class="field-label">Interested Department <span class="req">*</span></label>
+                                <select name="department" id="careerDeptSelect" required>
+                                    <option value="">Select Interested Department</option>
+                                    <option value="Admin &amp; HR">Admin &amp; HR</option>
+                                    <option value="Design &amp; Engineering">Design &amp; Engineering</option>
+                                    <option value="PPC">PPC</option>
+                                    <option value="Production">Production</option>
+                                    <option value="Project">Project</option>
+                                    <option value="Sales &amp; Marketing">Sales &amp; Marketing</option>
+                                    <option value="Supply Chain">Supply Chain</option>
+                                    <option value="Other">Other</option>
                                 </select>
+                                <input type="text" name="departmentOther" id="careerDeptOther" placeholder="Please specify your interested department" style="display: none; margin-top: 10px;">
                             </div>
-                            <div class="career-field">
+                            <div class="career-field full-width">
+                                <label class="field-label">Upload CV / Resume <span class="req">*</span></label>
                                 <div class="upload-box">
-                                    <p>Upload CV/ Resume</p>
-                                    <input type="file" name="resume" accept=".pdf,.doc,.docx">
+                                    <p><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Drag &amp; drop your CV here or click to upload</p>
+                                    <span class="upload-sub">PDF, DOC, DOCX up to 10MB</span>
+                                    <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
                                 </div>
                             </div>
                             <div class="career-field full-width">
-                                <textarea name="message" rows="1" placeholder="Your Message"></textarea>
+                                <label class="field-label" for="careerMessage">Your Message</label>
+                                <textarea id="careerMessage" name="message" rows="2" placeholder="Briefly tell us about your experience with composites, why you want to join, or anything else you'd like us to know..."></textarea>
                             </div>
                         </div>
                         <button type="submit" class="career-submit-btn">
-                            Submit Application
+                            Submit Application <i class="bi bi-chevron-right" aria-hidden="true"></i>
                         </button>
+                        <p class="career-trust-note"><i class="bi bi-check2" aria-hidden="true"></i> We typically review applications within 5 business days &bull; Your data is kept secure and confidential.</p>
                     </form>
                 </div>
 
@@ -502,9 +1052,105 @@
     </section>
 
 
+    <!-- JOB APPLY MODAL -->
+    <div class="job-modal-backdrop" id="jobApplyModal" aria-hidden="true">
+        <div class="job-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle">
+            <button type="button" class="job-modal-close" id="jobModalClose" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="career-header-block">
+                <span class="career-eyebrow">Job Application</span>
+                <h2 id="jobModalTitle">Apply Now</h2>
+                <p class="career-sub">Share your details below to apply for this position at Rockman Advanced Composites.</p>
+            </div>
+
+            <form data-form-type="Career">
+                <input type="hidden" name="position" id="jobModalPosition" value="">
+                <div class="career-form-grid">
+                    <div class="career-field full-width surat-field">
+                        <label class="field-label">Willing to work from Surat, Gujarat location? <span class="req">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="willingSurat" value="Yes" required> Yes</label>
+                            <label class="radio-option"><input type="radio" name="willingSurat" value="No"> No</label>
+                        </div>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalName">Full Name <span class="req">*</span></label>
+                        <input id="modalName" type="text" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalEmail">Email Address <span class="req">*</span></label>
+                        <input id="modalEmail" type="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalPhone">Contact Number <span class="req">*</span></label>
+                        <input id="modalPhone" type="text" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalCompany">Current Company <span class="req">*</span></label>
+                        <input id="modalCompany" type="text" name="currentCompany" placeholder="Company name" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalDesignation">Current Designation <span class="req">*</span></label>
+                        <input id="modalDesignation" type="text" name="currentDesignation" placeholder="e.g. Design Engineer" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalExperience">Total Experience <span class="req">*</span></label>
+                        <input id="modalExperience" type="text" name="experience" placeholder="e.g. 4 Years" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalRelevantExp">Relevant Experience <span class="req">*</span></label>
+                        <input id="modalRelevantExp" type="text" name="relevantExperience" placeholder="e.g. 3 Years" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalCurrentCtc">Current CTC (In Lakhs.) <span class="req">*</span></label>
+                        <input id="modalCurrentCtc" type="text" name="currentCtc" placeholder="e.g. 8.5 LPA" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalExpectedCtc">Expected CTC (In Lakhs.) <span class="req">*</span></label>
+                        <input id="modalExpectedCtc" type="text" name="expectedCtc" placeholder="e.g. 11 LPA" required>
+                    </div>
+                    <div class="career-field">
+                        <label class="field-label" for="modalLocation">Current City <span class="req">*</span></label>
+                        <input id="modalLocation" type="text" name="location" placeholder="e.g. Pune" required>
+                    </div>
+                    <div class="career-field full-width">
+                        <label class="field-label">What is your notice period in current company? <span class="req">*</span></label>
+                        <div class="radio-group" id="modalNoticeGroup">
+                            <label class="radio-option"><input type="radio" name="noticePeriod" value="Serving notice period" required> Serving notice period</label>
+                            <label class="radio-option"><input type="radio" name="noticePeriod" value="30days"> 30days</label>
+                            <label class="radio-option"><input type="radio" name="noticePeriod" value="60days"> 60days</label>
+                            <label class="radio-option"><input type="radio" name="noticePeriod" value="90days"> 90days</label>
+                            <label class="radio-option"><input type="radio" name="noticePeriod" value="Other"> Other:</label>
+                        </div>
+                        <input type="text" name="noticePeriodOther" id="modalNoticeOther" class="notice-other-input" placeholder="Please specify your notice period">
+                    </div>
+                    <div class="career-field full-width">
+                        <label class="field-label">Notice period is negotiable ?</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="noticeNegotiable" value="Yes"> Yes</label>
+                            <label class="radio-option"><input type="radio" name="noticeNegotiable" value="No"> No</label>
+                        </div>
+                    </div>
+                    <div class="career-field full-width">
+                        <label class="field-label">Upload updated resume <span class="req">*</span></label>
+                        <div class="upload-box">
+                            <p>Upload 1 supported file: PDF or document. Max 10 MB.</p>
+                            <span class="upload-action">Browse File</span>
+                            <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="career-submit-btn">
+                    Submit Application <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <div id="footer-placeholder"></div>
-  <a href="#career" target="_blank"><button class="floating-btn career_btn">Join Us</button></a>
+  <a href="#career"><button type="button" class="floating-btn career_btn">Join Us</button></a>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
@@ -547,5 +1193,217 @@
     </script>
     <script src="js/includes.js"></script>
     <script src="js/forms.js"></script>
+    <script>
+        (function () {
+            /* Custom Select for Career & Modal Forms */
+            const careerForms = document.querySelectorAll('#career form, #jobApplyModal form');
+            if (!careerForms.length) return;
+
+            const wrappers = [];
+
+            careerForms.forEach(function (careerForm) {
+                const selects = careerForm.querySelectorAll('select');
+
+                selects.forEach(function (select) {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'custom-select-wrap';
+                    select.parentNode.insertBefore(wrap, select);
+                    wrap.appendChild(select);
+                    select.classList.add('custom-select-native');
+                    select.tabIndex = -1;
+
+                    const trigger = document.createElement('button');
+                    trigger.type = 'button';
+                    trigger.className = 'custom-select-trigger';
+                    trigger.setAttribute('aria-haspopup', 'listbox');
+                    trigger.setAttribute('aria-expanded', 'false');
+
+                    const labelSpan = document.createElement('span');
+                    labelSpan.textContent = select.options[select.selectedIndex]?.text || '';
+                    trigger.appendChild(labelSpan);
+
+                    const arrow = document.createElement('i');
+                    arrow.className = 'bi bi-chevron-down custom-select-arrow';
+                    trigger.appendChild(arrow);
+
+                    const menu = document.createElement('ul');
+                    menu.className = 'custom-select-menu';
+                    menu.setAttribute('role', 'listbox');
+
+                    function syncFromSelect() {
+                        const selectedIdx = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+                        labelSpan.textContent = select.options[selectedIdx]?.text || '';
+                        menu.querySelectorAll('.custom-select-option').forEach(function (li, idx) {
+                            li.classList.toggle('selected', idx === selectedIdx);
+                        });
+                    }
+
+                    Array.from(select.options).forEach(function (opt, idx) {
+                        const li = document.createElement('li');
+                        li.className = 'custom-select-option';
+                        li.textContent = opt.text;
+                        li.setAttribute('role', 'option');
+                        if (idx === select.selectedIndex) li.classList.add('selected');
+
+                        li.addEventListener('click', function () {
+                            select.selectedIndex = idx;
+                            select.dispatchEvent(new Event('change', { bubbles: true }));
+                            syncFromSelect();
+                            wrap.classList.remove('open');
+                            trigger.setAttribute('aria-expanded', 'false');
+                        });
+
+                        menu.appendChild(li);
+                    });
+
+                    trigger.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        const willOpen = !wrap.classList.contains('open');
+                        wrappers.forEach(function (w) {
+                            w.wrap.classList.remove('open');
+                            w.trigger.setAttribute('aria-expanded', 'false');
+                        });
+                        if (willOpen) {
+                            wrap.classList.add('open');
+                            trigger.setAttribute('aria-expanded', 'true');
+                        }
+                    });
+
+                    wrap.appendChild(trigger);
+                    wrap.appendChild(menu);
+                    wrappers.push({ wrap: wrap, trigger: trigger, sync: syncFromSelect });
+                });
+
+                careerForm.addEventListener('reset', function () {
+                    setTimeout(function () {
+                        wrappers.forEach(function (w) { w.sync(); });
+                    }, 0);
+                });
+            });
+
+            document.addEventListener('click', function () {
+                wrappers.forEach(function (w) {
+                    w.wrap.classList.remove('open');
+                    w.trigger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            /* Job Apply Modal Logic */
+            const modal = document.getElementById('jobApplyModal');
+            const modalClose = document.getElementById('jobModalClose');
+            const modalTitle = document.getElementById('jobModalTitle');
+            const modalPosition = document.getElementById('jobModalPosition');
+            const applyBtns = document.querySelectorAll('.opening-card a');
+
+            function openJobModal(jobTitle) {
+                if (!modal) return;
+                if (modalTitle) {
+                    modalTitle.textContent = jobTitle ? 'Apply for ' + jobTitle : 'Apply Now';
+                }
+                if (modalPosition) {
+                    modalPosition.value = jobTitle || '';
+                }
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeJobModal() {
+                if (!modal) return;
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            applyBtns.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const card = btn.closest('.opening-card');
+                    const titleEl = card ? card.querySelector('h3') : null;
+                    const jobTitle = titleEl ? titleEl.textContent.trim() : '';
+                    openJobModal(jobTitle);
+                });
+            });
+
+            if (modalClose) {
+                modalClose.addEventListener('click', closeJobModal);
+            }
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) closeJobModal();
+                });
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+                    closeJobModal();
+                }
+            });
+
+            /* Toggle "Other:" input for Notice Period in Modal */
+            const noticeGroup = document.getElementById('modalNoticeGroup');
+            const noticeOtherInput = document.getElementById('modalNoticeOther');
+            if (noticeGroup && noticeOtherInput) {
+                noticeGroup.addEventListener('change', function (e) {
+                    if (e.target && e.target.name === 'noticePeriod') {
+                        const isOther = e.target.value === 'Other';
+                        noticeOtherInput.classList.toggle('visible', isOther);
+                        noticeOtherInput.required = isOther;
+                        if (!isOther) noticeOtherInput.value = '';
+                    }
+                });
+                const modalForm = modal ? modal.querySelector('form') : null;
+                if (modalForm) {
+                    modalForm.addEventListener('reset', function () {
+                        noticeOtherInput.classList.remove('visible');
+                        noticeOtherInput.required = false;
+                    });
+                }
+            }
+
+            /* Grey out and disable modal fields when "No" is selected for Surat location */
+            const modalFormEl = modal ? modal.querySelector('form') : null;
+            if (modalFormEl) {
+                const modalGrid = modalFormEl.querySelector('.career-form-grid');
+                const modalSubmitBtn = modalFormEl.querySelector('button[type="submit"]');
+                const toggleableControls = modalFormEl.querySelectorAll('.career-field:not(.surat-field) input, .career-field:not(.surat-field) select, .career-field:not(.surat-field) textarea');
+
+                function setSuratDisabled(isNo) {
+                    if (modalGrid) modalGrid.classList.toggle('form-disabled', isNo);
+                    if (modalSubmitBtn) modalSubmitBtn.disabled = isNo;
+                    toggleableControls.forEach(function (ctrl) {
+                        ctrl.disabled = isNo;
+                    });
+                }
+
+                modalFormEl.addEventListener('change', function (e) {
+                    if (e.target && e.target.name === 'willingSurat') {
+                        setSuratDisabled(e.target.value === 'No');
+                    }
+                });
+
+                modalFormEl.addEventListener('reset', function () {
+                    setSuratDisabled(false);
+                });
+            }
+            /* Toggle "Other" short writing input for Interested Department in #career form */
+            const deptSelect = document.getElementById('careerDeptSelect');
+            const deptOtherInput = document.getElementById('careerDeptOther');
+            if (deptSelect && deptOtherInput) {
+                deptSelect.addEventListener('change', function () {
+                    const isOther = deptSelect.value === 'Other';
+                    deptOtherInput.style.display = isOther ? 'block' : 'none';
+                    deptOtherInput.required = isOther;
+                    if (!isOther) deptOtherInput.value = '';
+                });
+                const careerFormEl = document.querySelector('#career form');
+                if (careerFormEl) {
+                    careerFormEl.addEventListener('reset', function () {
+                        deptOtherInput.style.display = 'none';
+                        deptOtherInput.required = false;
+                    });
+                }
+            }
+        })();
+    </script>
 </body>
 </html>

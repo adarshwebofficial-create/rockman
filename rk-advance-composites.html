@@ -15,6 +15,121 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        .journey-slider-wrap {
+            position: relative;
+        }
+        .journey-slider-wrap .journeySwiper {
+            margin: 0 auto;
+        }
+        .journey-slider-wrap .journeySwiper::before {
+            top: var(--journey-line-top, 110px);
+            transform: translateY(-50%);
+        }
+        .journey-slider-wrap .journey-prev,
+        .journey-slider-wrap .journey-next {
+            position: absolute;
+            top: var(--journey-arrow-top, 110px);
+            transform: translateY(-50%);
+        }
+        .journey-slider-wrap .journey-prev {
+            left: 0;
+        }
+        .journey-slider-wrap .journey-next {
+            right: 0;
+        }
+        .journey-slider-wrap .journey-prev:hover,
+        .journey-slider-wrap .journey-next:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
+        .journey-slider-wrap .journey-prev i,
+        .journey-slider-wrap .journey-next i {
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (max-width: 767px) {
+            .our-values {
+                padding: 40px 0;
+            }
+            .our-values .values-title {
+                margin-bottom: 20px;
+                padding-right: 0;
+            }
+            .our-values .values-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                padding: 0 14px;
+            }
+            .our-values .value-card {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: stretch;
+                gap: 0;
+                height: auto;
+                min-height: 135px;
+                background: #dcdcdc;
+                border-radius: 10px;
+                padding: 0;
+                overflow: hidden;
+                cursor: default;
+            }
+            .our-values .value-card:nth-child(even) {
+                flex-direction: row;
+            }
+            .our-values .value-card img,
+            .our-values .value-card:hover img {
+                width: 44%;
+                height: auto;
+                min-height: 135px;
+                align-self: stretch;
+                object-fit: cover;
+                border-radius: 0;
+                flex-shrink: 0;
+                transform: none !important;
+                transition: none !important;
+            }
+            .our-values .value-overlay,
+            .our-values .value-number {
+                display: none;
+            }
+            .our-values .value-content,
+            .our-values .value-card:hover .value-content {
+                position: static;
+                width: 56%;
+                background: transparent;
+                padding: 12px 14px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                transform: none !important;
+                transition: none !important;
+            }
+            .our-values .value-content h3,
+            .our-values .value-card:hover .value-content h3 {
+                font-size: 14px;
+                font-weight: 700;
+                margin: 0 0 5px !important;
+                color: #111111;
+                text-align: left !important;
+                transition: none !important;
+            }
+            .our-values .value-content p,
+            .our-values .value-card:hover .value-content p {
+                max-height: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                overflow: visible !important;
+                font-size: 11.5px;
+                line-height: 1.35;
+                margin: 0 !important;
+                color: #222222;
+                text-align: left !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -254,7 +369,7 @@
             <div class="director-slider-wrap">
                 <!-- Left Arrow -->
                 <div class="director-prev">
-                    <i class="bi bi-arrow-left"></i>
+                    <i class="bi bi-chevron-left"></i>
                 </div>
                 <div class="swiper directorSwiper">
                     <div class="swiper-wrapper">
@@ -355,7 +470,7 @@
                 </div>
                 <!-- Right Arrow -->
                 <div class="director-next">
-                    <i class="bi bi-arrow-right"></i>
+                    <i class="bi bi-chevron-right"></i>
                 </div>
             </div>
         </div>
@@ -371,7 +486,7 @@
                 type="button"
                 class="journey-prev"
                 aria-label="Previous journey item">
-                <i class="bi bi-arrow-left"></i>
+                <i class="bi bi-chevron-left"></i>
             </button>
 
             <!-- SWIPER -->
@@ -559,7 +674,7 @@
                 type="button"
                 class="journey-next"
                 aria-label="Next journey item">
-                <i class="bi bi-arrow-right"></i>
+                <i class="bi bi-chevron-right"></i>
             </button>
 
         </div>
@@ -630,6 +745,40 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     });
+
+    function alignJourneyLineAndArrows() {
+        const wrap = document.querySelector(".journey-slider-wrap");
+        const swiperEl = document.querySelector(".journeySwiper");
+        const circle = document.querySelector(".journeySwiper .swiper-slide-active .circle") || document.querySelector(".journey-item .circle");
+        if (!wrap || !swiperEl || !circle) return;
+
+        const circleRect = circle.getBoundingClientRect();
+        const wrapRect = wrap.getBoundingClientRect();
+        const swiperRect = swiperEl.getBoundingClientRect();
+        const circleCenterY = circleRect.top + circleRect.height / 2;
+
+        wrap.style.setProperty("--journey-arrow-top", Math.round(circleCenterY - wrapRect.top) + "px");
+        swiperEl.style.setProperty("--journey-line-top", Math.round(circleCenterY - swiperRect.top) + "px");
+    }
+
+    function scheduleJourneyAlign() {
+        requestAnimationFrame(alignJourneyLineAndArrows);
+    }
+
+    scheduleJourneyAlign();
+    window.addEventListener("load", scheduleJourneyAlign);
+    window.addEventListener("resize", scheduleJourneyAlign);
+    journeySwiper.on("resize", scheduleJourneyAlign);
+    journeySwiper.on("slideChange", scheduleJourneyAlign);
+    if ("ResizeObserver" in window) {
+        const journeyWrap = document.querySelector(".journey-slider-wrap");
+        if (journeyWrap) {
+            new ResizeObserver(scheduleJourneyAlign).observe(journeyWrap);
+        }
+    }
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleJourneyAlign);
+    }
 
     /* JOURNEY AUTO SLIDE */
 
@@ -759,14 +908,14 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             breakpoints: {
                 0: {
-                    slidesPerView: 1,
+                    slidesPerView: 2,
                     slidesPerGroup: 1,
-                    spaceBetween: 15
+                    spaceBetween: 10
                 },
                 576: {
                     slidesPerView: 2,
                     slidesPerGroup: 1,
-                    spaceBetween: 20
+                    spaceBetween: 16
                 },
                 768: {
                     slidesPerView: 3,

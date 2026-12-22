@@ -60,16 +60,24 @@
         @media (max-width: 768px) {
             .medical-applications .application-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 12px;
+            }
+
+            .medical-applications .app-card {
+                flex-direction: row-reverse;
+            }
+
+            .medical-applications .app-card:nth-child(even) {
+                flex-direction: row;
             }
             
             .medical-applications .app-card .overlay {
                 min-height: auto;
-                padding: 20px;
+                padding: 12px 14px;
             }
             
             .medical-applications .app-card .overlay h3 {
-                font-size: 18px;
+                font-size: 14.5px;
             }
         }
     </style>

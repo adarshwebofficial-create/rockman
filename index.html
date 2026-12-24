@@ -101,6 +101,28 @@
             .industries .ind-cell:first-child img {
                 object-position: center 30%;
             }
+
+            /* Innovating Across Industries: 2 standing-rectangle cards per row on mobile */
+            .industries .ind-strip {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin: 24px 0;
+            }
+
+            .industries .ind-cell {
+                height: auto;
+                aspect-ratio: 3 / 4;
+                overflow: hidden;
+            }
+
+            .industries .ind-lbl {
+                left: 10px !important;
+                right: 10px !important;
+                bottom: 12px !important;
+                font-size: 13.5px !important;
+                line-height: 1.25;
+                letter-spacing: 0.4px !important;
+            }
         }
     </style>
 </head>

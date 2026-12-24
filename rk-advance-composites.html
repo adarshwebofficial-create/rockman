@@ -109,7 +109,7 @@
             }
             .our-values .value-content h3,
             .our-values .value-card:hover .value-content h3 {
-                font-size: 15.5px;
+                font-size: 16.5px;
                 font-weight: 700;
                 margin: 0 0 6px !important;
                 color: #ffffff;
@@ -122,8 +122,8 @@
                 opacity: 1 !important;
                 transform: none !important;
                 overflow: visible !important;
-                font-size: 12.5px;
-                line-height: 1.4;
+                font-size: 13.5px;
+                line-height: 1.42;
                 margin: 0 !important;
                 color: rgba(255, 255, 255, 0.88);
                 text-align: justify !important;
@@ -132,6 +132,22 @@
                 hyphenate-limit-chars: 6 3 2;
                 word-spacing: -0.03em;
                 transition: none !important;
+            }
+            .journey-item {
+                padding: 0 4px;
+            }
+            .journey-item .year {
+                font-size: 14.5px;
+                margin-bottom: 8px;
+            }
+            .journey-item .circle {
+                width: 76px;
+                height: 76px;
+            }
+            .journey-item h4 {
+                font-size: 12.5px;
+                line-height: 1.35;
+                margin-top: 10px;
             }
         }
     </style>
@@ -729,9 +745,9 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         breakpoints: {
             0: {
-                slidesPerView: 1,
+                slidesPerView: 2,
                 slidesPerGroup: 1,
-                spaceBetween: 15
+                spaceBetween: 12
             },
             576: {
                 slidesPerView: 2,
